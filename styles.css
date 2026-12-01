@@ -1641,3 +1641,45 @@ ul {
 .detail-section-heading:first-child {
   margin-top: 0;
 }
+
+/* About: experience and certification lists */
+.about__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+}
+
+.about__list-meta {
+  display: block;
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+/* Contact: label above each value */
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact__detail-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.contact__detail-label {
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  letter-spacing: 1px;
+}
+
+/* Desktop: when a panel is taller than the screen, start at the top instead of clipping it */
+@media (min-width: 769px) {
+  .panel {
+    justify-content: safe center;
+  }
+}
