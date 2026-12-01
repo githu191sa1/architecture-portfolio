@@ -1,5 +1,28 @@
 const projects = [
   {
+    id: "proj-urban-waystation",
+    title: "Urban Waystation",
+    subtitle: "東協廣場 13 層建築活化",
+    year: 2026,
+    season: "Fall",
+    type: "Urban Regeneration",
+    category: "Architecture",
+    coverImage: null, // 圖待補：提供後放到 assets/images/projects/urban-waystation/cover.webp
+    description: "以「中繼站」為概念，活化台中中區東協廣場 13 層建築，串起地下街與地面兩套步行網絡。",
+    tags: ["舊城活化", "都市再生", "步行網絡"],
+    tools: [],
+    details: {
+      overview: {
+        text: "台中中區東協廣場（原第一廣場）13 層建築活化改造。高速公路通車與商業外移讓舊城人流流失，封閉的廣場切斷了周邊巷弄。設計以『中繼站』為概念，用都市立體綠化、景觀化動線、主題式商場、中繼站節點、舊市場空間復刻五個策略，串起地下街與地面兩套步行網絡，讓中區重新成為人會停留的地方。",
+        images: []
+      },
+      plans: { images: [] },
+      sections: { images: [] },
+      elevations: { images: [] },
+      renders: { images: [] }
+    }
+  },
+  {
     id: "proj-weaver",
     title: "Weaver",
     subtitle: "舊城社會生活支點",
@@ -50,6 +73,31 @@ const projects = [
           "./assets/images/projects/weaver/renders/render-3.webp"
         ]
       }
+    }
+  },
+  {
+    id: "proj-green-grass",
+    title: "Green, Green Grass of Knowledge",
+    subtitle: "食農教育圖書館",
+    year: 2025,
+    season: "Fall",
+    type: "Library / Education",
+    category: "Architecture",
+    coverImage: "./assets/images/projects/green-grass-of-knowledge/cover.webp",
+    description: "順應光照分區種植,融合生產、休憩、學習與身心療癒的食農教育空間。",
+    tags: ["食農教育", "永續農場", "身心療癒"],
+    tools: ["Archicad"],
+    details: {
+      overview: {
+        text: "這份順應光照發展的分區種植計畫,最美妙之處在於溫柔地看待每一塊土地。我們順應自然的條件,讓陽光充足或陰涼的角落都能適得其所,不再有空間被浪費,也不再有作物勉強生長。從全日照到耐陰植物的巧妙錯落,讓這座農場一年四季都有收成的喜悅與綻放的花景,為來到這裡的人帶來深刻的體驗與啟發。\n\n這樣的規劃,賦予了農場更具韌性的生命力,讓這裡不再只是流汗耕作的田地,而是一個融合了生產、休憩、學習與身心療癒的多元空間。我們深信,食農教育的本質是帶領孩子踏出課本,親眼見證生命的成長軌跡;而這份課堂外的感動,同樣能觸動渴望回歸自然的成年人。知識就像大地的養分,灌溉了植物,也滋養了我們的心靈。",
+        images: [
+          "./assets/images/projects/green-grass-of-knowledge/overview/overview-1.webp"
+        ]
+      },
+      plans: { images: [] },
+      sections: { images: [] },
+      elevations: { images: [] },
+      renders: { images: [] }
     }
   },
   {
@@ -123,31 +171,6 @@ const projects = [
           "./assets/images/projects/chained-tempest/elevations/elevation-2.webp"
         ]
       },
-      renders: { images: [] }
-    }
-  },
-  {
-    id: "proj-green-grass",
-    title: "Green, Green Grass of Knowledge",
-    subtitle: "食農教育圖書館",
-    year: 2025,
-    season: "Fall",
-    type: "Library / Education",
-    category: "Architecture",
-    coverImage: "./assets/images/projects/green-grass-of-knowledge/cover.webp",
-    description: "順應光照分區種植,融合生產、休憩、學習與身心療癒的食農教育空間。",
-    tags: ["食農教育", "永續農場", "身心療癒"],
-    tools: ["Archicad"],
-    details: {
-      overview: {
-        text: "這份順應光照發展的分區種植計畫,最美妙之處在於溫柔地看待每一塊土地。我們順應自然的條件,讓陽光充足或陰涼的角落都能適得其所,不再有空間被浪費,也不再有作物勉強生長。從全日照到耐陰植物的巧妙錯落,讓這座農場一年四季都有收成的喜悅與綻放的花景,為來到這裡的人帶來深刻的體驗與啟發。\n\n這樣的規劃,賦予了農場更具韌性的生命力,讓這裡不再只是流汗耕作的田地,而是一個融合了生產、休憩、學習與身心療癒的多元空間。我們深信,食農教育的本質是帶領孩子踏出課本,親眼見證生命的成長軌跡;而這份課堂外的感動,同樣能觸動渴望回歸自然的成年人。知識就像大地的養分,灌溉了植物,也滋養了我們的心靈。",
-        images: [
-          "./assets/images/projects/green-grass-of-knowledge/overview/overview-1.webp"
-        ]
-      },
-      plans: { images: [] },
-      sections: { images: [] },
-      elevations: { images: [] },
       renders: { images: [] }
     }
   }

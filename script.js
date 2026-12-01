@@ -105,9 +105,8 @@ function renderProjects() {
     card.className = 'project-card';
     card.setAttribute('data-id', project.id);
 
-    card.innerHTML = `
-      <div class="media-placeholder">
-        <img 
+    const coverHtml = project.coverImage
+      ? `<img 
           src="${project.coverImage.replace(/"/g, "'")}" 
           alt="${project.title}" 
           class="media-placeholder__img" 
@@ -117,7 +116,12 @@ function renderProjects() {
           onerror="this.style.opacity='0'; this.nextElementSibling.style.display='block';"
           style="opacity: 0; transition: opacity var(--transition-normal);"
         >
-        <span class="media-placeholder__fallback" style="display: none;">IMAGE PLACEHOLDER</span>
+        <span class="media-placeholder__fallback" style="display: none;">封面圖待補</span>`
+      : `<span class="media-placeholder__fallback">封面圖待補</span>`;
+
+    card.innerHTML = `
+      <div class="media-placeholder">
+        ${coverHtml}
       </div>
       <div class="project-card__info">
         <h3 class="project-card__title">${project.title}</h3>
@@ -424,8 +428,13 @@ function initProjectDetails() {
     // Set detail cover image and title
     const coverImage = document.getElementById('detail-cover-image');
     const projectTitle = document.getElementById('detail-project-title');
+    const coverPlaceholder = document.getElementById('detail-cover-placeholder');
+    const coverSrc = currentProject.detailImage || currentProject.coverImage;
+    if (coverPlaceholder) coverPlaceholder.hidden = Boolean(coverSrc);
     if (coverImage) {
-      coverImage.src = currentProject.detailImage || currentProject.coverImage;
+      coverImage.hidden = !coverSrc;
+      if (coverSrc) coverImage.src = coverSrc;
+      else coverImage.removeAttribute('src');
       coverImage.alt = currentProject.title;
       // Force instant scale down first, then offset to trigger smooth animate zoom
       coverImage.classList.remove('zoomed-in');

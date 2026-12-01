@@ -2137,3 +2137,15 @@ ul {
     padding: 8px 8px !important;
   }
 }
+
+/* Project without a cover image yet */
+#detail-cover-image[hidden],
+.detail-cover-placeholder[hidden] {
+  display: none !important;
+}
+
+.detail-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+}
