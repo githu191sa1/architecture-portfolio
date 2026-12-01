@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="個人建築作品集網站 - 展示原創設計作品、手繪速寫與設計理念的專業空間。">
-  <title>Li Yi Cheng | Architecture Portfolio</title>
+  <meta name="description" content="Li Yi Cheng 作品集：BIM 施工圖實務、AI × BIM 工具開發、研究計畫與建築設計作品。">
+  <title>Li Yi Cheng | BIM・AI × BIM・Architecture</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -31,31 +31,30 @@
   <!-- ==================== Landing Selector ==================== -->
   <div id="landing-selector" class="landing-selector">
 
-
     <div class="landing-side-img landing-side-img-left" aria-hidden="true"></div>
 
     <div class="landing-main">
       <div class="landing-quote">「以千日練習之，以萬日完善之」</div>
+      <header class="landing-intro">
+        <h1 class="landing-name">Li Yi Cheng</h1>
+        <p class="landing-role">逢甲建築大四｜BIM・施工圖・AI 工具</p>
+      </header>
       <div class="landing-cards">
-        <div class="landing-card" data-target="portfolio" data-id="card-1">
+        <div class="landing-card landing-card--primary" data-target="practice" role="button" tabindex="0">
+          <div class="landing-card__content">
+            <span class="landing-card__tag">先看這裡</span>
+            <h3>實務 × AI·BIM</h3>
+            <p>施工圖・BIMcloud 協作・工地核對・自製 Archicad 插件</p>
+            <p class="landing-card__nums">65 區域 ／ 26 片 ／ 30 分鐘</p>
+          </div>
+        </div>
+        <div class="landing-card" data-target="projects" role="button" tabindex="0">
           <div class="landing-card__bg">
-            <img src="./assets/images/landing/architecture_card.webp" alt="Architecture Portfolio Background">
+            <img src="./assets/images/landing/architecture_card.webp" alt="">
           </div>
           <div class="landing-card__content">
-            <h3>建築作品集</h3>
-            <p>Architecture Portfolio</p>
-          </div>
-        </div>
-        <div class="landing-card" data-target="ai-project" data-id="card-2">
-          <div class="landing-card__content">
-            <h3>AI Project</h3>
-            <p>Coming Soon</p>
-          </div>
-        </div>
-        <div class="landing-card disabled" data-id="card-3">
-          <div class="landing-card__content">
-            <h3>???</h3>
-            <p>施工中，請稍後</p>
+            <h3>設計作品</h3>
+            <p>Architecture Portfolio・5 件設計案</p>
           </div>
         </div>
       </div>
@@ -64,33 +63,245 @@
     <div class="landing-side-img landing-side-img-right" aria-hidden="true"></div>
   </div>
 
-  <!-- ==================== AI Project Placeholder Screen ==================== -->
-  <div id="ai-project-placeholder" class="placeholder-screen hidden">
-    <div class="placeholder-screen__content">
-      <h2>AI Project</h2>
-      <p>施工中，請稍後</p>
-      <button id="back-to-landing" class="btn">返回首頁</button>
-    </div>
-  </div>
-
   <!-- ==================== Main Content Wrapper ==================== -->
   <div id="main-content" class="hidden">
-    <nav class="hero-nav">
-      <a href="#" class="hero-nav__item active" data-target="home">Home</a>
-      <a href="#" class="hero-nav__item" data-target="projects">Projects</a>
-      <a href="#" class="hero-nav__item" data-target="about">About</a>
-      <a href="#" class="hero-nav__item" data-target="contact">Contact</a>
-      <a href="#" class="hero-nav__item" data-target="social">Social</a>
+    <nav class="hero-nav" aria-label="主選單">
+      <a href="#" class="hero-nav__item active" data-target="home">首頁</a>
+      <a href="#" class="hero-nav__item" data-target="practice">實務</a>
+      <a href="#" class="hero-nav__item" data-target="ai">AI×BIM</a>
+      <a href="#" class="hero-nav__item" data-target="research">研究</a>
+      <a href="#" class="hero-nav__item" data-target="projects">作品</a>
+      <a href="#" class="hero-nav__item" data-target="contact">聯絡</a>
     </nav>
 
     <main class="panels-container">
-      <!-- ==================== Home Panel ==================== -->
-      <div id="panel-home" class="panel active" data-panel="home">
-        <div class="container hero__container">
-          <div class="hero__content">
-            <h1 class="hero__title">Li Yi Cheng</h1>
-            <p class="hero__slogan">"有時候繞遠路才是最短的捷徑<br>反而捷徑都在繞遠路"</p>
+      <!-- ==================== Home Panel: 30-second intro ==================== -->
+      <div id="panel-home" class="panel panel--doc active" data-panel="home">
+        <div class="doc">
+          <p class="doc__eyebrow">逢甲大學建築專業學院・大四</p>
+          <h2 class="home__name">Li Yi Cheng</h2>
+          <p class="home__lead">會用 BIM 畫施工圖、到過工地，<br class="br-wide">也會用 AI 把重複的工作做成工具。</p>
+
+          <ul class="stat-row">
+            <li class="stat">
+              <span class="stat__num">2<small>段</small></span>
+              <span class="stat__label">事務所實習：施工圖、BIMcloud 協作、工地核對</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num">65<small>區域</small></span>
+              <span class="stat__label">自製 Archicad 插件，一鍵出送審面積表</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num">30<small>分鐘</small></span>
+              <span class="stat__label">AI 從地籍圖建出基地模型，與原圖套疊驗收</span>
+            </li>
+          </ul>
+
+          <div class="home__cta">
+            <button class="btn" type="button" data-goto="practice">看實務經歷 →</button>
+            <button class="btn btn--ghost" type="button" data-goto="ai">看 AI × BIM 案例 →</button>
           </div>
+
+          <section class="home__about">
+            <h3 class="doc__h2">30 秒認識我</h3>
+            <p>
+              我在兩間建築師事務所實習過：用 Archicad 繪製旅館新建案的平面、立面與細部大樣施工圖，透過 BIMcloud 與團隊協作，也到工地核對鋼筋綁紮數量。
+              實習中反覆手算的工作，我寫成 Archicad 插件 Little Helper，目前提供事務所試用。
+              我習慣先把規格定清楚、讓工具去做，最後自己驗算確認——希望把這種做事方式帶進營建專案管理。
+            </p>
+          </section>
+
+          <section>
+            <h3 class="doc__h2">證照與能力證明</h3>
+            <ul class="cert-list">
+              <li><strong>Graphisoft Archicad BIM User</strong><span>原廠認證</span></li>
+              <li><strong>iPAS 淨零碳規劃管理師</strong><span>初級</span></li>
+              <li><strong>BIM 建築資訊模型實作（Revit）</strong><span>100 分・A+</span></li>
+            </ul>
+            <p class="tool-line">常用工具：Archicad・BIMcloud・Revit・SketchUp・Rhino・ComfyUI</p>
+          </section>
+        </div>
+      </div>
+
+      <!-- ==================== Practice Panel ==================== -->
+      <div id="panel-practice" class="panel panel--doc" data-panel="practice">
+        <div class="doc">
+          <h2 class="section__title">實務經歷</h2>
+          <p class="doc__intro">兩段建築師事務所實習：從施工圖、多人 BIM 協作到工地現場。</p>
+
+          <article class="case">
+            <header>
+              <p class="case__meta">2026 暑假｜禾亦建築師事務所｜實習</p>
+              <h3 class="case__title">旅館新建案：用 Archicad 畫施工圖、BIMcloud 多人協作、到工地點鋼筋</h3>
+            </header>
+            <ul class="case__list">
+              <li><strong>施工圖</strong>以 Archicad 繪製平面圖、立面圖與細部大樣圖。</li>
+              <li><strong>BIM 協作</strong>透過 BIMcloud 與事務所團隊在同一模型上分工繪圖。</li>
+              <li><strong>工地核對</strong>到工地現場核對鋼筋綁紮數量，並拍照記錄。</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Archicad</span><span class="tag">BIMcloud</span><span class="tag">施工圖</span><span class="tag">工地核對</span>
+            </div>
+            <div class="img-ph-row">
+              <div class="img-ph" role="img" aria-label="圖片待補：施工圖局部">圖片待補<br>施工圖局部（平面／細部大樣）</div>
+              <div class="img-ph" role="img" aria-label="圖片待補：工地鋼筋核對照片">圖片待補<br>工地鋼筋核對照片</div>
+            </div>
+            <p class="case__bridge">實習中重複的計算工作 → 後來寫成 Archicad 插件
+              <button class="link-btn" type="button" data-goto="ai">Little Helper →</button>
+            </p>
+          </article>
+
+          <article class="case">
+            <header>
+              <p class="case__meta">2025 暑假｜吳威德建築師事務所｜建築設計兼室內裝修</p>
+              <h3 class="case__title">工廠廠辦：從現場測量、SketchUp 建模到方案提案</h3>
+            </header>
+            <ul class="case__list">
+              <li><strong>現場</strong>現場測量並記錄既有空間。</li>
+              <li><strong>建模</strong>以 SketchUp 建立方案模型。</li>
+              <li><strong>提案</strong>擬定工廠廠辦方案草稿並參與提案。</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">SketchUp</span><span class="tag">現場測量</span><span class="tag">方案提案</span>
+            </div>
+            <div class="img-ph-row">
+              <div class="img-ph" role="img" aria-label="圖片待補：廠辦方案模型">圖片待補<br>SketchUp 廠辦方案模型</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ==================== AI x BIM Panel ==================== -->
+      <div id="panel-ai" class="panel panel--doc" data-panel="ai">
+        <div class="doc">
+          <h2 class="section__title">AI × BIM 工具</h2>
+          <p class="doc__intro">每個案例都照同一個順序：困難 → 我定的規格 → 成果 → 驗證。</p>
+
+          <!-- Case A: Little Helper -->
+          <section class="case-group">
+            <p class="case__meta">Archicad 插件｜源自實習的重複工作｜目前提供事務所試用</p>
+            <h3 class="case-group__title">把實習中重複的工作，寫成 Archicad 插件 Little Helper</h3>
+
+            <div class="case-grid">
+              <article class="case case--sub">
+                <p class="case__meta">功能 1・面積計算</p>
+                <h4 class="case__title">65 個區域，一鍵出送審面積表</h4>
+                <div class="case__body">
+                  <div class="case__metric">
+                    <span class="metric__num">65</span>
+                    <span class="metric__unit">個區域</span>
+                    <span class="metric__note">容積率 271.2%，手算驗證吻合</span>
+                  </div>
+                  <dl class="case__steps">
+                    <div class="step"><dt>困難</dt><dd>送審面積表要逐區加總、套公式，區域一多就容易漏算或算錯。</dd></div>
+                    <div class="step"><dt>我定的規格</dt><dd>讀取 Archicad 區域的面積與分類，依送審格式彙整成面積表。</dd></div>
+                    <div class="step"><dt>成果</dt><dd>65 個區域，一鍵輸出送審面積表。</dd></div>
+                    <div class="step step--verify"><dt>驗證</dt><dd>容積率 271.2%，與手算結果吻合。</dd></div>
+                  </dl>
+                </div>
+                <div class="img-ph" role="img" aria-label="圖片待補：面積表輸出畫面">圖片待補<br>面積表輸出畫面</div>
+              </article>
+
+              <article class="case case--sub">
+                <p class="case__meta">功能 2・磁磚計畫</p>
+                <h4 class="case__title">比較 4 種起鋪方式自動排磚，叫料算到 26 片</h4>
+                <div class="case__body">
+                  <div class="case__metric">
+                    <span class="metric__num">26</span>
+                    <span class="metric__unit">片叫料</span>
+                    <span class="metric__note">自動比較 4 種起鋪方式</span>
+                  </div>
+                  <dl class="case__steps">
+                    <div class="step"><dt>困難</dt><dd>起鋪位置不同，切磚數量與收邊就不同，手排比較費時。</dd></div>
+                    <div class="step"><dt>我定的規格</dt><dd>同一區域自動試排 4 種起鋪方式，比較切磚與用量。</dd></div>
+                    <div class="step"><dt>成果</dt><dd>自動排磚，算出叫料數量 26 片。</dd></div>
+                    <div class="step step--verify"><dt>驗證</dt><dd><span class="todo">待補</span> 驗證方式</dd></div>
+                  </dl>
+                </div>
+                <div class="img-ph" role="img" aria-label="圖片待補：4 種起鋪方式排磚比較">圖片待補<br>4 種起鋪方式排磚比較</div>
+              </article>
+
+              <article class="case case--sub">
+                <p class="case__meta">功能 3・立面抽卡</p>
+                <h4 class="case__title">5 分鐘產出 6 種立面材質方案，圖面不出本機</h4>
+                <div class="case__body">
+                  <div class="case__metric">
+                    <span class="metric__num">6</span>
+                    <span class="metric__unit">種方案 / 5 分鐘</span>
+                    <span class="metric__note">ComfyUI＋ControlNet 本機生成</span>
+                  </div>
+                  <dl class="case__steps">
+                    <div class="step"><dt>困難</dt><dd>立面材質比較要一張張做，費時；事務所圖面也不適合上傳雲端 AI。</dd></div>
+                    <div class="step"><dt>我定的規格</dt><dd>以 ComfyUI＋ControlNet 在本機生成，鎖住立面線稿、只換材質；圖面不上傳雲端。</dd></div>
+                    <div class="step"><dt>成果</dt><dd>5 分鐘產出 6 種立面材質方案。</dd></div>
+                    <div class="step step--verify"><dt>驗證</dt><dd><span class="todo">待補</span> 驗證方式</dd></div>
+                  </dl>
+                </div>
+                <div class="img-ph" role="img" aria-label="圖片待補：6 種立面材質方案">圖片待補<br>6 種立面材質方案</div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Case B: AI site modeling -->
+          <section class="case-group">
+            <p class="case__meta">AI × BIM 圖資翻模｜Rhino MCP</p>
+            <article class="case">
+              <h3 class="case__title">地籍圖＋斷面交給 AI，約 30 分鐘完成基地模型並套疊驗收</h3>
+              <div class="case__body">
+                <div class="case__metric">
+                  <span class="metric__num">30</span>
+                  <span class="metric__unit">分鐘</span>
+                  <span class="metric__note">完成基地模型，與原圖套疊驗收</span>
+                </div>
+                <dl class="case__steps">
+                  <div class="step"><dt>困難</dt><dd>基地模型要從地籍圖與斷面逐一描繪、拉高程，人工翻模費時。</dd></div>
+                  <div class="step"><dt>我定的規格</dt><dd>把地籍圖與斷面交給 AI，透過 Rhino MCP 直接在 Rhino 建模；要建哪些元素、高程怎麼取，由我定義。</dd></div>
+                  <div class="step"><dt>成果</dt><dd>約 30 分鐘完成基地模型。</dd></div>
+                  <div class="step step--verify"><dt>驗證</dt><dd>將模型與原圖套疊比對驗收。</dd></div>
+                </dl>
+              </div>
+
+              <div class="fix">
+                <p class="fix__title">一次 AI 出錯與修正</p>
+                <dl class="case__steps">
+                  <div class="step"><dt>出錯</dt><dd>河道被做成單一平面，忽略了護岸高差。</dd></div>
+                  <div class="step"><dt>我的修正</dt><dd>補上護岸高程的規格，請 AI 重建。</dd></div>
+                  <div class="step step--verify"><dt>結果</dt><dd>重建後與原圖套疊一致。</dd></div>
+                </dl>
+              </div>
+
+              <div class="img-ph-row">
+                <div class="img-ph" role="img" aria-label="圖片待補：AI 第一次結果">圖片待補<br>AI 第一次結果（河道單一平面）</div>
+                <div class="img-ph" role="img" aria-label="圖片待補：修正後與原圖套疊">圖片待補<br>修正後與原圖套疊</div>
+              </div>
+            </article>
+          </section>
+
+          <p class="case__bridge">下一步：讓 AI 不只幫忙建模，也幫忙檢核模型 →
+            <button class="link-btn" type="button" data-goto="research">研究計畫</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- ==================== Research Panel ==================== -->
+      <div id="panel-research" class="panel panel--doc" data-panel="research">
+        <div class="doc">
+          <h2 class="section__title">研究</h2>
+          <p class="doc__intro">國科會大專學生研究計畫・指導老師：吳保寬</p>
+
+          <article class="case">
+            <p class="case__meta">國科會大專生研究計畫 <span class="status">提案準備中</span></p>
+            <h3 class="case__title">讓 AI Agent 在建模當下，依國土署 BIM 建置規範即時檢核學生模型</h3>
+            <dl class="case__steps">
+              <div class="step"><dt>困難</dt><dd>學生模型常在交圖後才發現不符 BIM 建置規範，回頭修改的成本高。</dd></div>
+              <div class="step"><dt>規格</dt><dd>以國土署 BIM 建置規範為檢核依據，由 AI Agent 在建模過程中即時檢查。</dd></div>
+              <div class="step"><dt>預期成果</dt><dd>建模當下就指出不符規範之處，而不是交圖後才發現。</dd></div>
+              <div class="step step--verify"><dt>狀態</dt><dd>提案準備中。</dd></div>
+            </dl>
+            <div class="img-ph-row">
+              <div class="img-ph" role="img" aria-label="圖片待補：研究架構圖">圖片待補<br>研究架構圖</div>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -99,24 +310,9 @@
         <div class="container">
           <!-- Main Grid View -->
           <div id="projects-grid-view" class="projects-grid-view">
-            <h2 class="section__title">Selected Projects</h2>
+            <h2 class="section__title">設計作品</h2>
             <div id="projects-container" class="projects-grid">
               <!-- Dynamically loaded by script.js -->
-              <div class="project-card skeleton">
-                <div class="media-placeholder">
-                  <span class="media-placeholder__fallback">Loading Project...</span>
-                </div>
-              </div>
-              <div class="project-card skeleton">
-                <div class="media-placeholder">
-                  <span class="media-placeholder__fallback">Loading Project...</span>
-                </div>
-              </div>
-              <div class="project-card skeleton">
-                <div class="media-placeholder">
-                  <span class="media-placeholder__fallback">Loading Project...</span>
-                </div>
-              </div>
             </div>
             <!-- Pagination Controls -->
             <div id="projects-pagination" class="projects-pagination">
@@ -130,7 +326,7 @@
           <div id="project-detail" class="project-detail hidden">
             <div class="detail-container">
               <div class="detail-image-side">
-                <button id="project-detail-back" class="detail-back-btn">← BACK TO PROJECTS</button>
+                <button id="project-detail-back" class="detail-back-btn">← 回作品列表</button>
                 <img id="detail-cover-image" src="" alt="Project Cover">
               </div>
               <div class="detail-content-side">
@@ -149,67 +345,23 @@
         </div>
       </div>
 
-      <!-- ==================== About Panel ==================== -->
-      <div id="panel-about" class="panel" data-panel="about">
-        <div class="container">
-          <h2 class="section__title">About</h2>
-          <div class="about__grid">
-            <div class="about__intro">
-              <p>
-                「建築不只是屏障，更是感官與環境的觸介。」我們專注於將空間回歸自然本質，透過精確的日光、風場與量體計算，為每座基地量身打造具備精神性與永續價值的建築實體。每一次的設計，都是對當代都市與生活型態的深度反思。
-              </p>
-            </div>
-            <div class="about__details">
-              <div class="about__detail-group">
-                <span class="about__detail-label">Name / 姓名</span>
-                <span class="about__detail-value">Li Yi Cheng</span>
-              </div>
-              <div class="about__detail-group">
-                <span class="about__detail-label">Background / 背景</span>
-                <span class="about__detail-value">逢甲大學建築專業學院學士班</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- ==================== Contact Panel ==================== -->
       <div id="panel-contact" class="panel" data-panel="contact">
         <div class="container">
-          <h2 class="section__title">Contact</h2>
+          <h2 class="section__title">聯絡</h2>
           <div class="contact__grid">
             <div class="contact__intro">
-              <p>如果您對我的作品感興趣，或有任何合作提案，歡迎隨時與我聯繫。</p>
+              <p>歡迎來信或來電。</p>
             </div>
             <div class="contact__details">
               <div class="contact__detail-group">
-                <span class="contact__detail-label">Email / 電子郵件</span>
-                <span class="contact__detail-value">
-                  <a href="mailto:charlie050529@gmail.com" class="contact__email-link">charlie050529@gmail.com</a>
-                </span>
+                <span class="contact__detail-label">Email</span>
+                <a href="mailto:charlie050529@gmail.com" class="contact__email-link">charlie050529@gmail.com</a>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== Social Panel ==================== -->
-      <div id="panel-social" class="panel" data-panel="social">
-        <div class="container">
-          <h2 class="section__title">Social Links</h2>
-          <div class="social__grid">
-            <div class="social__intro">
-              <p>追蹤我的社群平台，獲取最新的建築專案與設計動態。</p>
-            </div>
-            <div class="social__links-container">
-              <a href="https://www.instagram.com/johnny_joaster?igsh=MTQ4NWI4d3N5enh2dA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-btn">
-                <span class="social-btn__name">Instagram</span>
-                <span class="social-btn__desc">分享日常設計與建築專案動態</span>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn">
-                <span class="social-btn__name">LinkedIn</span>
-                <span class="social-btn__desc">專業學術背景與專案工作經歷</span>
-              </a>
+              <div class="contact__detail-group">
+                <span class="contact__detail-label">電話</span>
+                <a href="tel:+886967077991" class="contact__email-link">0967-077-991</a>
+              </div>
             </div>
           </div>
         </div>

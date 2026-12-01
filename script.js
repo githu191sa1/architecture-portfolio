@@ -175,111 +175,55 @@ function changeProjectsPage(newPage) {
 
 
 /**
- * Initializes the Landing Selector screen cards and smooth transitions.
+ * Leaves the landing page and opens the main site on the given panel.
+ * @param {string} target - panel name, e.g. 'practice' or 'projects'
+ */
+function enterMainContent(target) {
+  const landingSelector = document.getElementById('landing-selector');
+  const mainContent = document.getElementById('main-content');
+  landingSelector.classList.add('hidden');
+  renderProjects();
+  mainContent.classList.remove('hidden');
+  switchPanel(`panel-${target}`);
+  // Let the background canvas recalculate its size
+  window.dispatchEvent(new Event('resize'));
+}
+
+/**
+ * Landing page: two cards, each opening the main site on a different panel.
  */
 function initLandingSelector() {
   const landingSelector = document.getElementById('landing-selector');
   const mainContent = document.getElementById('main-content');
-  const aiPlaceholder = document.getElementById('ai-project-placeholder');
-  const backToLandingBtn = document.getElementById('back-to-landing');
   const cards = document.querySelectorAll('.landing-card');
 
   if (!landingSelector || !mainContent) return;
 
+  const openCard = (card) => {
+    if (landingSelector.classList.contains('leaving')) return;
+    landingSelector.classList.add('leaving');
+    playSfx('click');
+
+    // Leaving the landing page cancels any pending background music replay
+    if (loopTimeout) clearTimeout(loopTimeout);
+
+    document.querySelectorAll('.landing-side-img').forEach(img => img.classList.add('fade-out'));
+    document.querySelectorAll('.landing-quote, .landing-intro').forEach(el => el.classList.add('fade-out'));
+    cards.forEach(c => { if (c !== card) c.classList.add('fade-out'); });
+    card.classList.add('active-zoom');
+
+    setTimeout(() => enterMainContent(card.getAttribute('data-target')), 700);
+  };
+
   cards.forEach(card => {
-    card.addEventListener('click', () => {
-      playSfx('click');
-
-      // Ignore transition logic for disabled cards
-      if (card.classList.contains('disabled')) return;
-
-      // Clear any pending background music loop timeout when leaving the landing page
-      if (loopTimeout) clearTimeout(loopTimeout);
-
-      const target = card.getAttribute('data-target');
-
-      // Fade out side images
-      document.querySelectorAll('.landing-side-img').forEach(img => {
-        img.classList.add('fade-out');
-      });
-
-      // Fade out landing quote
-      const quote = document.querySelector('.landing-quote');
-      if (quote) {
-        quote.classList.add('fade-out');
-      }
-
-      // 1. Fade out other cards
-      cards.forEach(c => {
-        if (c !== card) {
-          c.classList.add('fade-out');
-        }
-      });
-
-      if (target === 'portfolio') {
-        // 2. Zoom the clicked card
-        card.classList.add('active-zoom');
-
-        // 3. Smooth transition to portfolio main content after zoom (1.0s)
-        setTimeout(() => {
-          landingSelector.classList.add('hidden');
-          renderProjects();
-          mainContent.classList.remove('hidden');
-
-          // Switch to home panel immediately upon entering the portfolio
-          switchPanel('panel-home');
-
-          // Dispatch resize event to let the background canvas recalculate
-          window.dispatchEvent(new Event('resize'));
-        }, 950);
-      } 
-      else if (target === 'ai-project') {
-        // 2. Smooth transition to AI placeholder (800ms to allow slide-out)
-        setTimeout(() => {
-          landingSelector.classList.add('hidden');
-          if (aiPlaceholder) {
-            aiPlaceholder.classList.remove('hidden');
-          }
-        }, 800);
+    card.addEventListener('click', () => openCard(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCard(card);
       }
     });
   });
-
-  // Back button on AI Placeholder screen
-  if (backToLandingBtn && aiPlaceholder) {
-    backToLandingBtn.addEventListener('click', () => {
-      aiPlaceholder.classList.add('hidden');
-      // Reset side images fade-out state
-      document.querySelectorAll('.landing-side-img').forEach(img => {
-        img.classList.remove('fade-out');
-        img.classList.add('active'); // Re-trigger slide-in
-      });
-      // Reset quote fade-out state
-      const quote = document.querySelector('.landing-quote');
-      if (quote) {
-        quote.classList.remove('fade-out');
-      }
-
-      // Reset all cards transition state to fix the bug where cards disappeared
-      cards.forEach(c => {
-        c.classList.remove('fade-out', 'active-zoom');
-      });
-
-      landingSelector.classList.remove('hidden');
-
-      // Reset panels to home panel for future entry
-      switchPanel('panel-home');
-
-      // Background music only resumes if the visitor has turned sound on
-      if (soundEnabled) {
-        if (openingAudio.currentTime === 0 && openingAudio.paused) {
-          openingAudio.play().catch(() => {});
-        } else {
-          scheduleLandingLoop();
-        }
-      }
-    });
-  }
 }
 
 function initNavigation() {
@@ -296,6 +240,11 @@ function initNavigation() {
     });
 
     item.addEventListener('mouseenter', playHover);
+  });
+
+  // In-page shortcut buttons, e.g. "看實務經歷 →"
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => switchPanel(`panel-${btn.getAttribute('data-goto')}`));
   });
 }
 
@@ -328,6 +277,7 @@ function switchPanel(targetPanelId) {
 
   // 3. Slide in target panel from the right
   targetPanel.classList.remove('exit');
+  targetPanel.scrollTop = 0;
   // Trigger layout reflow to ensure it registers at translateX(100%) before animating
   targetPanel.offsetHeight;
   targetPanel.classList.add('active');
