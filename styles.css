@@ -1697,3 +1697,15 @@ ul {
     padding: 8px 7px !important;
   }
 }
+
+/* Nav shows only the side chosen on the landing page */
+#main-content[data-mode="portfolio"] .hero-nav__item[data-mode="ai"],
+#main-content[data-mode="ai"] .hero-nav__item[data-mode="portfolio"] {
+  display: none !important;
+}
+
+/* "← 入口" sits a little apart, quieter than the section links */
+.hero-nav__item--back {
+  color: var(--color-text-secondary);
+  border-style: dashed;
+}

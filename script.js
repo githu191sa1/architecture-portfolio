@@ -127,6 +127,8 @@ function initLandingSelector() {
       setTimeout(() => {
         landingSelector.classList.add('hidden');
         renderProjects();
+        // The nav only shows the side chosen on the landing page (設計作品 or AI)
+        mainContent.dataset.mode = target === 'ai-project' ? 'ai' : 'portfolio';
         mainContent.classList.remove('hidden');
 
         const panelId = target === 'ai-project' ? 'panel-ai' : 'panel-home';
@@ -147,13 +149,51 @@ function initNavigation() {
       e.preventDefault();
       
       const target = item.getAttribute('data-target');
-      if (target) {
+      if (target === 'landing') {
+        returnToLanding();
+      } else if (target) {
         switchPanel(`panel-${target}`);
       }
     });
 
     item.addEventListener('mouseenter', playHover);
   });
+}
+
+/**
+ * "← 入口": leave the main site and show the landing page again,
+ * so the visitor can pick the other side (建築作品集 / AI Project).
+ */
+function returnToLanding() {
+  const landingSelector = document.getElementById('landing-selector');
+  const mainContent = document.getElementById('main-content');
+  if (!landingSelector || !mainContent) return;
+
+  // Close any open project detail so the next visit starts at the grid
+  document.querySelectorAll('.project-detail:not(.hidden) .detail-back-btn').forEach(btn => btn.click());
+
+  mainContent.classList.add('hidden');
+
+  // Undo the landing exit animation
+  document.querySelectorAll('.landing-side-img').forEach(img => {
+    img.classList.remove('fade-out');
+    img.classList.add('active');
+  });
+  const quote = document.querySelector('.landing-quote');
+  if (quote) quote.classList.remove('fade-out');
+  document.querySelectorAll('.landing-card').forEach(c => c.classList.remove('fade-out', 'active-zoom'));
+
+  landingSelector.classList.remove('hidden');
+  switchPanel('panel-home');
+
+  // Background music resumes only if the visitor turned sound on
+  if (soundEnabled && openingAudio) {
+    if (openingAudio.currentTime === 0 && openingAudio.paused) {
+      openingAudio.play().catch(() => {});
+    } else {
+      scheduleLandingLoop();
+    }
+  }
 }
 
 /**
