@@ -184,8 +184,6 @@ function changeProjectsPage(newPage) {
 function initLandingSelector() {
   const landingSelector = document.getElementById('landing-selector');
   const mainContent = document.getElementById('main-content');
-  const aiPlaceholder = document.getElementById('ai-project-placeholder');
-  const backToLandingBtn = document.getElementById('back-to-landing');
   const cards = document.querySelectorAll('.landing-card');
 
   if (!landingSelector || !mainContent) return;
@@ -220,70 +218,23 @@ function initLandingSelector() {
         }
       });
 
-      if (target === 'portfolio') {
-        // 2. Zoom the clicked card
-        card.classList.add('active-zoom');
+      // 2. Zoom the clicked card
+      card.classList.add('active-zoom');
 
-        // 3. Smooth transition to portfolio main content after zoom (1.0s)
-        setTimeout(() => {
-          landingSelector.classList.add('hidden');
-          renderProjects();
-          mainContent.classList.remove('hidden');
+      // 3. After the zoom, enter the main site: "建築作品集" opens Home, "AI Project" opens the AI Project panel
+      setTimeout(() => {
+        landingSelector.classList.add('hidden');
+        renderProjects();
+        mainContent.classList.remove('hidden');
 
-          // Switch to home panel immediately upon entering the portfolio
-          switchPanel('panel-home');
+        const panelId = target === 'ai-project' ? 'panel-ai' : 'panel-home';
+        switchPanel(document.getElementById(panelId) ? panelId : 'panel-home');
 
-          // Dispatch resize event to let the background canvas recalculate
-          window.dispatchEvent(new Event('resize'));
-        }, 950);
-      } 
-      else if (target === 'ai-project') {
-        // 2. Smooth transition to AI placeholder (800ms to allow slide-out)
-        setTimeout(() => {
-          landingSelector.classList.add('hidden');
-          if (aiPlaceholder) {
-            aiPlaceholder.classList.remove('hidden');
-          }
-        }, 800);
-      }
+        // Dispatch resize event to let the background canvas recalculate
+        window.dispatchEvent(new Event('resize'));
+      }, 950);
     });
   });
-
-  // Back button on AI Placeholder screen
-  if (backToLandingBtn && aiPlaceholder) {
-    backToLandingBtn.addEventListener('click', () => {
-      aiPlaceholder.classList.add('hidden');
-      // Reset side images fade-out state
-      document.querySelectorAll('.landing-side-img').forEach(img => {
-        img.classList.remove('fade-out');
-        img.classList.add('active'); // Re-trigger slide-in
-      });
-      // Reset quote fade-out state
-      const quote = document.querySelector('.landing-quote');
-      if (quote) {
-        quote.classList.remove('fade-out');
-      }
-
-      // Reset all cards transition state to fix the bug where cards disappeared
-      cards.forEach(c => {
-        c.classList.remove('fade-out', 'active-zoom');
-      });
-
-      landingSelector.classList.remove('hidden');
-
-      // Reset panels to home panel for future entry
-      switchPanel('panel-home');
-
-      // Background music only resumes if the visitor has turned sound on
-      if (soundEnabled) {
-        if (openingAudio.currentTime === 0 && openingAudio.paused) {
-          openingAudio.play().catch(() => {});
-        } else {
-          scheduleLandingLoop();
-        }
-      }
-    });
-  }
 }
 
 function initNavigation() {

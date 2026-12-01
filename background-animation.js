@@ -11,7 +11,7 @@ const RETURN_SPEED = 0.03;          // 粒子回彈速度
 // 1. CONFIGURATION CONSTANTS (Easily adjustable)
 const CONFIG = {
   // Particle Properties
-  particleCount: 220,            // Desktop only; phones and reduced-motion get no particles
+  particleCount: 450,            // Desktop only; phones and reduced-motion get no particles
   particleColor: '245, 245, 245', // RGB for light gray/white particles (matches dark theme text)
   sizeMin: 0.6,                  // Minimum particle radius (px)
   sizeMax: 1.8,                  // Maximum particle radius (px)
