@@ -1683,3 +1683,17 @@ ul {
     justify-content: safe center;
   }
 }
+
+/* Phone bottom nav: five items (incl. "AI Project") must fit a 360px screen */
+@media (max-width: 768px) {
+  .hero-nav {
+    gap: 0 !important;
+    justify-content: space-between !important;
+    padding: 8px 6px !important;
+  }
+
+  .hero-nav__item {
+    letter-spacing: 0.5px !important;
+    padding: 8px 7px !important;
+  }
+}
