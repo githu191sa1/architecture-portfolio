@@ -1,10 +1,9 @@
-/* Import Google Fonts for a premium architectural vibe */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap');
+/* Google Fonts are linked from index.html (non-blocking preconnect instead of @import) */
 
 :root {
   /* 字體階層 */
-  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif; /* 大標題用 */
-  --font-body: 'Inter', 'Helvetica Neue', sans-serif; /* 正文用 */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif; /* 大標題用 */
+  --font-body: 'Inter', 'Helvetica Neue', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif; /* 正文用 */
   --font-size-h1: clamp(2.5rem, 6vw, 5rem);
   --font-size-h2: clamp(1.5rem, 3vw, 2.5rem);
   --font-size-body: 1rem;
@@ -963,7 +962,8 @@ ul {
   position: absolute;
   bottom: 0;
   height: 100vh; /* Fill entire height of viewport */
-  object-fit: contain; /* Contain the image to prevent cropping */
+  background-repeat: no-repeat;
+  background-size: contain; /* Contain the image to prevent cropping */
   pointer-events: none;
   z-index: 1; /* Under the cards, but inside landing selector */
   transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 2.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -975,7 +975,7 @@ ul {
   width: 35vw;
   transform-origin: bottom left;
   filter: invert(1) brightness(1.5) contrast(1.15); /* Boost brightness & contrast */
-  object-position: left bottom;
+  background-position: left bottom;
   transform: translateX(-100%) scale(0.95); /* Initial offscreen state */
 }
 
@@ -983,8 +983,14 @@ ul {
   right: 0;
   width: 25vw; /* Scaled down to ~70% of 35vw */
   transform-origin: bottom right;
-  object-position: right bottom;
+  background-position: right bottom;
   transform: translateX(100%) scale(0.95); /* Initial offscreen state */
+}
+
+/* Decorative side art is only downloaded on screens wider than phones */
+@media (min-width: 769px) {
+  .landing-side-img-left { background-image: url('./assets/images/landing/side_left.webp'); }
+  .landing-side-img-right { background-image: url('./assets/images/landing/side_right.webp'); }
 }
 
 /* Active State on Load */

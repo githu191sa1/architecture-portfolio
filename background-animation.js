@@ -11,7 +11,7 @@ const RETURN_SPEED = 0.03;          // 粒子回彈速度
 // 1. CONFIGURATION CONSTANTS (Easily adjustable)
 const CONFIG = {
   // Particle Properties
-  particleCount: 450,            // Total number of particles (suggested: 300-600)
+  particleCount: 220,            // Desktop only; phones and reduced-motion get no particles
   particleColor: '245, 245, 245', // RGB for light gray/white particles (matches dark theme text)
   sizeMin: 0.6,                  // Minimum particle radius (px)
   sizeMax: 1.8,                  // Maximum particle radius (px)
@@ -131,6 +131,9 @@ class WaveParticle {
   let viewportWidth = 0;
   let viewportHeight = 0;
   let startTime = performance.now();
+  let rafId = null;
+  const mobileQuery = window.matchMedia('(max-width: 768px)');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Track mouse coordinates
   let mouseX = -9999;
@@ -155,12 +158,32 @@ class WaveParticle {
     // Apply scale matrix transformation for crystal clear rendering
     ctx.scale(dpr, dpr);
 
-    // 根據視窗寬度調整粒子數量 (手機約為桌面的30%)
-    const isMobile = viewportWidth <= 768;
-    const targetParticleCount = isMobile ? Math.round(CONFIG.particleCount * 0.3) : CONFIG.particleCount;
+    // 手機與「減少動態效果」設定：完全關閉粒子，省電也讓首屏更快
+    if (particlesDisabled()) {
+      particles = [];
+      ctx.clearRect(0, 0, viewportWidth, viewportHeight);
+      canvas.style.display = 'none';
+      stop();
+      return;
+    }
 
+    canvas.style.display = 'block';
     // 重新初始化粒子分布(避免縮放後粒子集中一角)
-    initParticles(targetParticleCount);
+    initParticles(CONFIG.particleCount);
+    start();
+  }
+
+  function particlesDisabled() {
+    return mobileQuery.matches || reducedMotionQuery.matches;
+  }
+
+  function start() {
+    if (rafId === null && !document.hidden) rafId = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
   }
 
   /**
@@ -191,12 +214,20 @@ class WaveParticle {
       particle.draw(ctx);
     });
 
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
 
   // 4. EVENT LISTENERS
   window.addEventListener('resize', resize);
   document.addEventListener('fullscreenchange', resize);
+  mobileQuery.addEventListener('change', resize);
+  reducedMotionQuery.addEventListener('change', resize);
+
+  // Pause the loop while the tab is in the background
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else if (!particlesDisabled()) start();
+  });
 
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
@@ -208,9 +239,6 @@ class WaveParticle {
     mouseY = -9999;
   });
 
-  // Initial trigger
+  // Initial trigger (starts the loop only when particles are enabled)
   resize();
-
-  // Run the render loop continuously
-  requestAnimationFrame(tick);
 })();

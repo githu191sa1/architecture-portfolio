@@ -43,7 +43,8 @@ function playHover() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderProjects();
+  // The project grid is rendered when the visitor leaves the landing page
+  // (see enterMainContent), so its cover images don't slow down the first screen.
   initProjectsPagination();
   initLandingSelector();
   initNavigation();
@@ -110,6 +111,8 @@ function renderProjects() {
           src="${project.coverImage.replace(/"/g, "'")}" 
           alt="${project.title}" 
           class="media-placeholder__img" 
+          loading="lazy"
+          decoding="async"
           onload="this.style.opacity='1';"
           onerror="this.style.opacity='0'; this.nextElementSibling.style.display='block';"
           style="opacity: 0; transition: opacity var(--transition-normal);"
@@ -220,8 +223,9 @@ function initLandingSelector() {
         // 3. Smooth transition to portfolio main content after zoom (1.0s)
         setTimeout(() => {
           landingSelector.classList.add('hidden');
+          renderProjects();
           mainContent.classList.remove('hidden');
-          
+
           // Switch to home panel immediately upon entering the portfolio
           switchPanel('panel-home');
 
