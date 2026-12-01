@@ -1,5 +1,5 @@
-let currentPage = 1;
 const PROJECTS_PER_PAGE = 3;
+const galleries = []; // one per panel that lists projects (設計作品, AI Project)
 
 // ==================== Sound (muted by default) ====================
 // Nothing is downloaded or played until the visitor turns sound on with the
@@ -44,13 +44,12 @@ function playHover() {
 
 document.addEventListener('DOMContentLoaded', () => {
   // The project grid is rendered when the visitor leaves the landing page
-  // (see enterMainContent), so its cover images don't slow down the first screen.
-  initProjectsPagination();
+  // (see initLandingSelector), so its cover images don't slow down the first screen.
+  initGalleries();
   initLandingSelector();
   initNavigation();
   initAudio();
   initSoundToggle();
-  initProjectDetails();
   initLightbox();
 
   // Trigger side images slide-in animation
@@ -62,121 +61,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Renders the projects list into the projects grid container with pagination support.
+ * Sets up every project list on the site. The 設計作品 and AI Project panels
+ * share the same grid + detail-page code; only their data differs.
  */
+function initGalleries() {
+  const sources = [
+    { panel: 'panel-projects', items: typeof projects !== 'undefined' ? projects : null },
+    { panel: 'panel-ai', items: typeof aiProjects !== 'undefined' ? aiProjects : null }
+  ];
+  sources.forEach(({ panel, items }) => {
+    const root = document.getElementById(panel);
+    if (root) galleries.push(initGallery(root, items));
+  });
+}
+
+/** Renders every project grid (called when the visitor leaves the landing page). */
 function renderProjects() {
-  const container = document.getElementById('projects-container');
-  const indicator = document.getElementById('pagination-indicator');
-  const prevBtn = document.getElementById('pagination-prev');
-  const nextBtn = document.getElementById('pagination-next');
-  
-  if (!container) return;
-
-  if (typeof projects === 'undefined' || !Array.isArray(projects)) {
-    container.innerHTML = '<p>Project data is missing or failed to load.</p>';
-    return;
-  }
-
-  // Calculate pages
-  const totalPages = Math.ceil(projects.length / PROJECTS_PER_PAGE);
-  if (currentPage > totalPages) currentPage = totalPages;
-  if (currentPage < 1) currentPage = 1;
-
-  // Update indicators and button states
-  if (indicator) {
-    indicator.textContent = `Page ${currentPage} / ${totalPages}`;
-  }
-  if (prevBtn) {
-    prevBtn.disabled = (currentPage === 1);
-  }
-  if (nextBtn) {
-    nextBtn.disabled = (currentPage === totalPages);
-  }
-
-  container.innerHTML = ''; // Clear skeleton placeholders if any
-
-  // Slice projects for current page
-  const start = (currentPage - 1) * PROJECTS_PER_PAGE;
-  const end = start + PROJECTS_PER_PAGE;
-  const pageProjects = projects.slice(start, end);
-
-  pageProjects.forEach(project => {
-    const card = document.createElement('article');
-    card.className = 'project-card';
-    card.setAttribute('data-id', project.id);
-
-    const coverHtml = project.coverImage
-      ? `<img 
-          src="${project.coverImage.replace(/"/g, "'")}" 
-          alt="${project.title}" 
-          class="media-placeholder__img" 
-          loading="lazy"
-          decoding="async"
-          onload="this.style.opacity='1';"
-          onerror="this.style.opacity='0'; this.nextElementSibling.style.display='block';"
-          style="opacity: 0; transition: opacity var(--transition-normal);"
-        >
-        <span class="media-placeholder__fallback" style="display: none;">封面圖待補</span>`
-      : `<span class="media-placeholder__fallback">封面圖待補</span>`;
-
-    card.innerHTML = `
-      <div class="media-placeholder">
-        ${coverHtml}
-      </div>
-      <div class="project-card__info">
-        <h3 class="project-card__title">${project.title}</h3>
-        <span class="project-card__meta">${project.type} · ${project.year}</span>
-      </div>
-    `;
-
-    container.appendChild(card);
-  });
+  galleries.forEach(g => g.render());
 }
-
-/**
- * Initializes click event listeners for the projects pagination buttons.
- */
-function initProjectsPagination() {
-  const prevBtn = document.getElementById('pagination-prev');
-  const nextBtn = document.getElementById('pagination-next');
-
-  if (!prevBtn || !nextBtn) return;
-
-  prevBtn.addEventListener('click', () => {
-    if (currentPage > 1) {
-      changeProjectsPage(currentPage - 1);
-    }
-  });
-
-  nextBtn.addEventListener('click', () => {
-    const totalPages = Math.ceil(projects.length / PROJECTS_PER_PAGE);
-    if (currentPage < totalPages) {
-      changeProjectsPage(currentPage + 1);
-    }
-  });
-}
-
-/**
- * Changes the active projects grid page with a smooth fade out/in transition.
- * @param {number} newPage - The page number to switch to.
- */
-function changeProjectsPage(newPage) {
-  const container = document.getElementById('projects-container');
-  if (!container) return;
-
-  // 1. Smoothly fade out container
-  container.style.opacity = '0';
-
-  setTimeout(() => {
-    // 2. Update page index and re-render
-    currentPage = newPage;
-    renderProjects();
-
-    // 3. Smoothly fade in container
-    container.style.opacity = '1';
-  }, 200);
-}
-
 
 /**
  * Initializes the Landing Selector screen cards and smooth transitions.
@@ -400,231 +302,295 @@ function fadeOutAudio(audio, duration = 1500) {
   }, intervalTime);
 }
 
+// Tab names used when a project's details entry has no title of its own
+const DEFAULT_TAB_TITLES = {
+  overview: '設計說明',
+  plans: '平面圖',
+  sections: '剖面圖',
+  elevations: '立面圖',
+  renders: '渲染圖'
+};
+
+// An image entry like "圖待補：面積表輸出畫面" is drawn as a labelled placeholder box
+const isImagePlaceholder = src => typeof src === 'string' && src.startsWith('圖待補');
+
 /**
- * Initializes the Project Detail View functionality (opening/closing and category sub-nav)
+ * One project list: a paginated card grid, and a detail view with dynamic tabs.
+ * All elements are looked up inside `root`, so several panels can use it.
+ * @param {HTMLElement} root - the panel element containing the grid and detail markup
+ * @param {Array} items - project objects (same shape as projects.js)
  */
-function initProjectDetails() {
-  const container = document.getElementById('projects-container');
-  const detailView = document.getElementById('project-detail');
-  const gridView = document.getElementById('projects-grid-view');
-  const backBtn = document.getElementById('project-detail-back');
-  const subnavContainer = document.querySelector('.detail-subnav');
-  const contentDisplay = document.getElementById('detail-content-display');
+function initGallery(root, items) {
+  const q = selector => root.querySelector(selector);
+  const container = q('.projects-grid');
+  const gridView = q('.projects-grid-view');
+  const indicator = q('.pagination-indicator');
+  const prevBtn = q('.pagination-prev');
+  const nextBtn = q('.pagination-next');
+  const detailView = q('.project-detail');
+  const backBtn = q('.detail-back-btn');
+  const coverImage = q('.detail-cover-image');
+  const coverPlaceholder = q('.detail-cover-placeholder');
+  const projectTitle = q('.detail-project-title');
+  const subnavContainer = q('.detail-subnav');
+  const contentDisplay = q('.detail-content-display');
 
-  if (!container || !detailView || !gridView || !backBtn || !subnavContainer) return;
-
+  let currentPage = 1;
   let currentProject = null;
 
-  // 1. Open project detail
-  container.addEventListener('click', (e) => {
-    const card = e.target.closest('.project-card');
-    if (!card) return;
+  function totalPages() {
+    return Math.max(1, Math.ceil(items.length / PROJECTS_PER_PAGE));
+  }
 
-    playSfx('dong');
+  // ---------- Grid ----------
+  function render() {
+    if (!container) return;
 
-    const projId = card.getAttribute('data-id');
-    currentProject = projects.find(p => p.id === projId);
-    if (!currentProject) return;
-
-    // Set detail cover image and title
-    const coverImage = document.getElementById('detail-cover-image');
-    const projectTitle = document.getElementById('detail-project-title');
-    const coverPlaceholder = document.getElementById('detail-cover-placeholder');
-    const coverSrc = currentProject.detailImage || currentProject.coverImage;
-    if (coverPlaceholder) coverPlaceholder.hidden = Boolean(coverSrc);
-    if (coverImage) {
-      coverImage.hidden = !coverSrc;
-      if (coverSrc) coverImage.src = coverSrc;
-      else coverImage.removeAttribute('src');
-      coverImage.alt = currentProject.title;
-      // Force instant scale down first, then offset to trigger smooth animate zoom
-      coverImage.classList.remove('zoomed-in');
-      coverImage.offsetHeight; // force reflow
-      coverImage.classList.add('zoomed-in');
-    }
-    if (projectTitle) {
-      projectTitle.textContent = currentProject.title;
+    if (!Array.isArray(items)) {
+      container.innerHTML = '<p>Project data is missing or failed to load.</p>';
+      return;
     }
 
-    // Render subnav buttons dynamically
-    renderSubnav(currentProject);
+    const pages = totalPages();
+    if (currentPage > pages) currentPage = pages;
+    if (currentPage < 1) currentPage = 1;
 
-    // Render default overview text
-    renderCategory('overview');
+    if (indicator) indicator.textContent = `Page ${currentPage} / ${pages}`;
+    if (prevBtn) prevBtn.disabled = (currentPage === 1);
+    if (nextBtn) nextBtn.disabled = (currentPage === pages);
 
-    // Fade out grid and fade in detail view
-    gridView.classList.add('fade-out');
-    
-    // Wait for grid fade out to complete before showing detail side content animation
-    setTimeout(() => {
-      detailView.classList.remove('hidden');
-      detailView.offsetHeight; // force reflow
-      detailView.classList.add('active');
-    }, 200);
-  });
+    container.innerHTML = '';
 
-  // Dynamically renders the category navigation tabs based on project details
-  function renderSubnav(project) {
-    subnavContainer.innerHTML = '';
-    
-    const categories = [
-      { key: 'overview', title: '設計說明' },
-      { key: 'plans', title: '平面圖' },
-      { key: 'sections', title: '剖面圖' },
-      { key: 'elevations', title: '立面圖' },
-      { key: 'renders', title: '渲染圖' }
-    ];
-    
-    const projData = project.details || project.content;
-    
-    categories.forEach(cat => {
-      let show = false;
-      if (cat.key === 'overview') {
-        show = true;
-      } else if (projData && projData[cat.key]) {
-        const catData = projData[cat.key];
-        if (catData.images && Array.isArray(catData.images) && catData.images.length > 0) {
-          show = true;
-        }
-      }
-      
-      if (show) {
-        const btn = document.createElement('button');
-        btn.setAttribute('data-category', cat.key);
-        btn.textContent = cat.title;
-        if (cat.key === 'overview') {
-          btn.className = 'active';
-        }
-        
-        btn.addEventListener('click', () => {
-          const buttons = subnavContainer.querySelectorAll('button');
-          buttons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderCategory(cat.key);
-        });
-        
-        subnavContainer.appendChild(btn);
-      }
+    const start = (currentPage - 1) * PROJECTS_PER_PAGE;
+    items.slice(start, start + PROJECTS_PER_PAGE).forEach(project => {
+      const card = document.createElement('article');
+      card.className = 'project-card';
+      card.setAttribute('data-id', project.id);
+
+      const coverNote = project.coverNote || '封面圖待補';
+      const coverHtml = project.coverImage
+        ? `<img
+            src="${project.coverImage.replace(/"/g, "'")}"
+            alt="${project.title}"
+            class="media-placeholder__img"
+            loading="lazy"
+            decoding="async"
+            onload="this.style.opacity='1';"
+            onerror="this.style.opacity='0'; this.nextElementSibling.style.display='block';"
+            style="opacity: 0; transition: opacity var(--transition-normal);"
+          >
+          <span class="media-placeholder__fallback" style="display: none;">${coverNote}</span>`
+        : `<span class="media-placeholder__fallback">${coverNote}</span>`;
+
+      card.innerHTML = `
+        <div class="media-placeholder">
+          ${coverHtml}
+        </div>
+        <div class="project-card__info">
+          <h3 class="project-card__title">${project.title}</h3>
+          <span class="project-card__meta">${project.type} · ${project.year}</span>
+        </div>
+      `;
+
+      container.appendChild(card);
     });
   }
 
-  // 3. Render content category
+  // Page change with a short fade
+  function changePage(newPage) {
+    container.style.opacity = '0';
+    setTimeout(() => {
+      currentPage = newPage;
+      render();
+      container.style.opacity = '1';
+    }, 200);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) changePage(currentPage - 1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < totalPages()) changePage(currentPage + 1);
+    });
+  }
+
+  // ---------- Detail view ----------
+  if (container && detailView && gridView && backBtn && subnavContainer) {
+    container.addEventListener('click', (e) => {
+      const card = e.target.closest('.project-card');
+      if (!card) return;
+
+      playSfx('dong');
+
+      currentProject = items.find(p => p.id === card.getAttribute('data-id'));
+      if (!currentProject) return;
+
+      // Cover image, or a labelled placeholder when there is none yet
+      const coverSrc = currentProject.detailImage || currentProject.coverImage;
+      if (coverPlaceholder) {
+        coverPlaceholder.hidden = Boolean(coverSrc);
+        coverPlaceholder.textContent = currentProject.coverNote || '封面圖待補';
+      }
+      if (coverImage) {
+        coverImage.hidden = !coverSrc;
+        if (coverSrc) coverImage.src = coverSrc;
+        else coverImage.removeAttribute('src');
+        coverImage.alt = currentProject.title;
+        // Force instant scale down first, then offset to trigger smooth animate zoom
+        coverImage.classList.remove('zoomed-in');
+        coverImage.offsetHeight; // force reflow
+        coverImage.classList.add('zoomed-in');
+      }
+      if (projectTitle) projectTitle.textContent = currentProject.title;
+
+      const firstTab = renderSubnav(currentProject);
+      renderCategory(firstTab);
+
+      gridView.classList.add('fade-out');
+      setTimeout(() => {
+        detailView.classList.remove('hidden');
+        detailView.offsetHeight; // force reflow
+        detailView.classList.add('active');
+      }, 200);
+    });
+
+    backBtn.addEventListener('click', () => {
+      detailView.classList.remove('active');
+      detailView.classList.add('hidden');
+      gridView.classList.remove('fade-out');
+      if (coverImage) coverImage.classList.remove('zoomed-in');
+    });
+  }
+
+  // A tab is shown only when it has something to show
+  function tabHasContent(tab) {
+    if (!tab) return false;
+    const hasImages = Array.isArray(tab.images) && tab.images.length > 0;
+    const hasSections = Array.isArray(tab.sections) && tab.sections.length > 0;
+    return Boolean(tab.text) || hasSections || hasImages;
+  }
+
+  // Builds the tab buttons from the project's details, in the order they are written.
+  // Returns the key of the first tab.
+  function renderSubnav(project) {
+    subnavContainer.innerHTML = '';
+    const details = project.details || project.content || {};
+    const keys = Object.keys(details).filter(key => tabHasContent(details[key]));
+
+    keys.forEach((key, i) => {
+      const btn = document.createElement('button');
+      btn.setAttribute('data-category', key);
+      btn.textContent = details[key].title || DEFAULT_TAB_TITLES[key] || key;
+      if (i === 0) btn.className = 'active';
+
+      btn.addEventListener('click', () => {
+        subnavContainer.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCategory(key);
+      });
+
+      subnavContainer.appendChild(btn);
+    });
+
+    return keys[0] || 'overview';
+  }
+
+  function makeImageItem(src, className, category) {
+    const item = document.createElement('div');
+    item.className = className;
+
+    if (isImagePlaceholder(src)) {
+      const ph = document.createElement('div');
+      ph.className = 'img-ph';
+      ph.setAttribute('role', 'img');
+      ph.setAttribute('aria-label', src);
+      ph.textContent = src;
+      item.appendChild(ph);
+      return item;
+    }
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = category;
+    img.loading = 'lazy';
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
+      if (window.openLightboxImage) window.openLightboxImage(img.src);
+    });
+    item.appendChild(img);
+
+    // 僅在 plans 或 sections 類別顯示檔名
+    if (category === 'plans' || category === 'sections') {
+      const span = document.createElement('span');
+      span.className = 'image-filename';
+      span.textContent = src.split('/').pop().replace(/\.(webp|jpg|jpeg|png)$/i, '');
+      item.appendChild(span);
+    }
+    return item;
+  }
+
+  // Renders one tab: text, then titled paragraphs, then images
   function renderCategory(category) {
     if (!currentProject || !contentDisplay) return;
 
-    // Fade out old content
     contentDisplay.style.opacity = '0';
 
     setTimeout(() => {
       contentDisplay.innerHTML = '';
-      
+      contentDisplay.scrollTop = 0;
+
       const details = currentProject.details || currentProject.content;
-      if (!details || !details[category]) {
-        contentDisplay.innerHTML = '<p>無可用資料。</p>';
+      const tab = details && details[category];
+      if (!tabHasContent(tab)) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'detail-empty-text';
+        emptyMsg.textContent = '尚無內容';
+        contentDisplay.appendChild(emptyMsg);
         contentDisplay.style.opacity = '1';
         return;
       }
 
-      if (category === 'overview') {
+      let lastText = null;
+      if (tab.text) {
         const p = document.createElement('p');
         p.className = 'detail-overview-text';
-        p.textContent = details.overview.text;
+        p.textContent = tab.text;
         contentDisplay.appendChild(p);
-
-        // 如果 details.overview.images 存在且有圖片，則在文字下方渲染圖片
-        if (details.overview.images && Array.isArray(details.overview.images) && details.overview.images.length > 0) {
-          p.style.marginBottom = 'var(--space-md)';
-          
-          const gridContainer = document.createElement('div');
-          gridContainer.className = 'overview-images-grid';
-          
-          details.overview.images.forEach(imgSrc => {
-            const imgContainer = document.createElement('div');
-            imgContainer.className = 'overview-image-item';
-            
-            const img = document.createElement('img');
-            img.src = imgSrc;
-            img.alt = 'Overview diagram';
-            img.loading = 'lazy';
-            img.style.cursor = 'pointer';
-            
-            img.addEventListener('click', () => {
-              if (window.openLightboxImage) {
-                window.openLightboxImage(img.src);
-              }
-            });
-            
-            imgContainer.appendChild(img);
-            gridContainer.appendChild(imgContainer);
-          });
-          
-          contentDisplay.appendChild(gridContainer);
-        }
-      } else {
-        // plans, sections, elevations, or renders: display images
-        const categoryData = details[category];
-        const images = (categoryData && categoryData.images) ? categoryData.images : [];
-
-        if (images.length === 0) {
-          const emptyMsg = document.createElement('p');
-          emptyMsg.className = 'detail-empty-text';
-          emptyMsg.textContent = '尚無內容';
-          contentDisplay.appendChild(emptyMsg);
-        } else {
-          const galleryContainer = document.createElement('div');
-          galleryContainer.className = 'detail-gallery';
-          
-          images.forEach(imgSrc => {
-            const imgContainer = document.createElement('div');
-            imgContainer.className = 'detail-image-item';
-            
-            const img = document.createElement('img');
-            img.src = imgSrc;
-            img.alt = category;
-            img.loading = 'lazy';
-            img.style.cursor = 'pointer';
-            
-            img.addEventListener('click', () => {
-              if (window.openLightboxImage) {
-                window.openLightboxImage(img.src);
-              }
-            });
-            
-            imgContainer.appendChild(img);
-            
-            // 僅在 plans 或 sections 類別顯示檔名
-            if (category === 'plans' || category === 'sections') {
-              const filename = imgSrc.split('/').pop().replace(/\.(webp|jpg|jpeg|png)$/i, '');
-              const span = document.createElement('span');
-              span.className = 'image-filename';
-              span.textContent = filename;
-              imgContainer.appendChild(span);
-            }
-            
-            galleryContainer.appendChild(imgContainer);
-          });
-          
-          contentDisplay.appendChild(galleryContainer);
-        }
+        lastText = p;
       }
 
-      // Fade in new content
+      (tab.sections || []).forEach(section => {
+        const h = document.createElement('h4');
+        h.className = 'detail-section-heading';
+        h.textContent = section.heading;
+        const p = document.createElement('p');
+        p.className = 'detail-overview-text';
+        p.textContent = section.text;
+        contentDisplay.append(h, p);
+        lastText = p;
+      });
+
+      const images = Array.isArray(tab.images) ? tab.images : [];
+      if (images.length > 0) {
+        if (lastText) lastText.style.marginBottom = 'var(--space-md)';
+        // Overview images sit in a small grid; drawing tabs show each image full width
+        const isOverview = category === 'overview';
+        const wrap = document.createElement('div');
+        wrap.className = isOverview ? 'overview-images-grid' : 'detail-gallery';
+        images.forEach(src => {
+          wrap.appendChild(makeImageItem(src, isOverview ? 'overview-image-item' : 'detail-image-item', category));
+        });
+        contentDisplay.appendChild(wrap);
+      }
+
       contentDisplay.style.opacity = '1';
     }, 150);
   }
 
-  // 4. Back button click
-  backBtn.addEventListener('click', () => {
-    detailView.classList.remove('active');
-    detailView.classList.add('hidden');
-    gridView.classList.remove('fade-out');
-
-    // Reset zoom state of cover image
-    const coverImage = document.getElementById('detail-cover-image');
-    if (coverImage) {
-      coverImage.classList.remove('zoomed-in');
-    }
-  });
+  return { render };
 }
 
 /**

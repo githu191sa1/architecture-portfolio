@@ -629,7 +629,7 @@ ul {
   position: relative;
 }
 
-#detail-cover-image {
+.detail-image-side .detail-cover-image {
   max-width: 100%;
   max-height: 100%;
   width: auto;
@@ -642,7 +642,7 @@ ul {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
 }
 
-#detail-cover-image.zoomed-in {
+.detail-image-side .detail-cover-image.zoomed-in {
   transform: scale(1);
   opacity: 1;
 }
@@ -655,7 +655,7 @@ ul {
   flex-direction: column;
   gap: var(--space-md);
   padding-top: var(--space-sm);
-  overflow: hidden; /* Disable scrolling here; scroll only inside #detail-content-display */
+  overflow: hidden; /* Disable scrolling here; scroll only inside .detail-content-display */
 }
 
 .detail-back-btn {
@@ -735,7 +735,7 @@ ul {
 }
 
 /* Display Area */
-#detail-content-display {
+.detail-content-display {
   flex: 1;
   transition: opacity 0.15s ease-in-out;
   opacity: 1;
@@ -745,17 +745,17 @@ ul {
   overflow-x: hidden;
 }
 
-#detail-content-display::-webkit-scrollbar {
+.detail-content-display::-webkit-scrollbar {
   width: 6px;
 }
-#detail-content-display::-webkit-scrollbar-track {
+.detail-content-display::-webkit-scrollbar-track {
   background: transparent;
 }
-#detail-content-display::-webkit-scrollbar-thumb {
+.detail-content-display::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 3px;
 }
-#detail-content-display::-webkit-scrollbar-thumb:hover {
+.detail-content-display::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.4);
 }
 
@@ -1475,7 +1475,7 @@ ul {
     padding: 6px 12px !important;
   }
 
-  #detail-content-display {
+  .detail-content-display {
     max-height: none;
     overflow-y: visible;
     height: auto;
@@ -1618,7 +1618,7 @@ ul {
 }
 
 /* Project without a cover image yet */
-#detail-cover-image[hidden],
+.detail-image-side .detail-cover-image[hidden],
 .detail-cover-placeholder[hidden] {
   display: none !important;
 }
@@ -1627,4 +1627,17 @@ ul {
   width: 100%;
   height: 100%;
   min-height: 260px;
+}
+
+/* Small heading inside a detail tab (e.g. 遇到的問題 / 我定的規則) */
+.detail-section-heading {
+  font-family: var(--font-display);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+.detail-section-heading:first-child {
+  margin-top: 0;
 }
