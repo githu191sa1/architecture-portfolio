@@ -63,6 +63,7 @@
     <nav class="hero-nav">
       <a href="#" class="hero-nav__item active" data-target="home">Home</a>
       <a href="#" class="hero-nav__item" data-target="projects">Projects</a>
+      <a href="#" class="hero-nav__item" data-target="ai">AI Project</a>
       <a href="#" class="hero-nav__item" data-target="about">About</a>
       <a href="#" class="hero-nav__item" data-target="contact">Contact</a>
       <a href="#" class="hero-nav__item" data-target="social">Social</a>
@@ -129,6 +130,41 @@
                   <button data-category="renders">渲染圖</button>
                 </div>
                 <div id="detail-content-display" class="detail-content-display"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== AI Project Panel (same grid + detail format as Projects) ==================== -->
+      <div id="panel-ai" class="panel" data-panel="ai">
+        <div class="container">
+          <!-- Main Grid View -->
+          <div class="projects-grid-view">
+            <h2 class="section__title">AI Projects</h2>
+            <div class="projects-grid">
+              <!-- Dynamically loaded by script.js (aiProjects in projects.js) -->
+            </div>
+            <!-- Pagination Controls -->
+            <div class="projects-pagination">
+              <button class="pagination-btn pagination-prev">← PREV</button>
+              <span class="pagination-indicator">Page 1 / 1</span>
+              <button class="pagination-btn pagination-next">NEXT →</button>
+            </div>
+          </div>
+
+          <!-- Project Detail View -->
+          <div class="project-detail hidden">
+            <div class="detail-container">
+              <div class="detail-image-side">
+                <button class="detail-back-btn">← BACK TO AI PROJECTS</button>
+                <img class="detail-cover-image" alt="Project Cover">
+                <div class="img-ph detail-cover-placeholder" role="img" aria-label="封面圖待補" hidden>封面圖待補</div>
+              </div>
+              <div class="detail-content-side">
+                <h3 class="detail-project-title"></h3>
+                <div class="detail-subnav"></div>
+                <div class="detail-content-display"></div>
               </div>
             </div>
           </div>

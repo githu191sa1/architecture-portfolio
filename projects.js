@@ -176,7 +176,126 @@ const projects = [
   }
 ];
 
+// ==================== AI Project ====================
+// Same shape as `projects`. Each key in `details` becomes a tab (in this order);
+// `title` names the tab, `sections` are small-heading paragraphs.
+// Image entries starting with "圖待補" are shown as labelled placeholders until real images are added.
+const aiProjects = [
+  {
+    id: "ai-little-helper",
+    title: "Little Helper",
+    year: 2026,
+    type: "Archicad 插件",
+    category: "AI Project",
+    coverImage: null,
+    coverNote: "圖待補：Little Helper 封面",
+    details: {
+      overview: {
+        title: "設計說明",
+        text: "Archicad 插件，源自實習的重複工作，目前提供事務所試用。",
+        sections: [
+          {
+            heading: "已知限制",
+            text: "・磁磚目前以外框計算，只適用矩形範圍；門檻、柱、落水頭等避讓還沒處理。\n・面積依區域「類別」自動歸類，類別沒設好時會全部算入容積；免計比例是預設值，要依法規與案件條件核對。\n・下一步：完成 Archicad 23 版交付試用；建蔽率改為自動抓地面層投影；磁磚加入非矩形與開口避讓。"
+          }
+        ],
+        images: ["圖待補：Little Helper 插件介面"]
+      },
+      area: {
+        title: "面積計算",
+        sections: [
+          { heading: "遇到的問題", text: "每改一次平面，各層面積、建蔽率、容積率就要重新彙整；把區域面積手抄進 Excel，容易漏也容易抄錯。" },
+          { heading: "我定的規則", text: "讀取所有區域的樓層、名稱、類別與面積，依類別歸類（容積、陽台、梯廳、機電等），計算免計與容積樓地板面積，輸出 Excel 並標出超標項目。" },
+          { heading: "成果", text: "65 個區域、5 個樓層，按一次就產出面積計算表；總樓地板面積 2,169.80 m²。" },
+          { heading: "怎麼驗證", text: "容積率 2,169.80 ÷ 800 ＝ 271.2%，與插件結果一致；各層面積與 Archicad 區域面積逐一核對。" }
+        ],
+        images: ["圖待補：面積計算表輸出畫面"]
+      },
+      tile: {
+        title: "磁磚計畫",
+        sections: [
+          { heading: "遇到的問題", text: "排磚要先手算起鋪點，牆邊常出現過窄的切磚；改一次尺寸就得重畫、重算片數。" },
+          { heading: "我定的規則", text: "選取填充或區域，輸入磚寬、磚長、縫寬與最小切磚。比較四種起鋪方式（牆邊、對側、磚置中、縫置中），取邊磚最大者，直接畫線並列出數量。" },
+          { heading: "成果", text: "2081 × 3200 mm 立面自動選「縫置中」，最小邊磚 436 mm（最差的起鋪方式只剩 134 mm）。整磚 8、切磚 16、過小 0，訂購 26 片（含損耗）。" },
+          { heading: "怎麼驗證", text: "橫向 436＋600＋600＋436（含 3 道縫）＝2081 mm，縱向 6 片，共 24 片，其中整磚 8、切磚 16，與插件結果一致。" }
+        ],
+        images: ["圖待補：四種起鋪方式比較與排磚結果"]
+      },
+      facade: {
+        title: "立面抽卡",
+        sections: [
+          { heading: "遇到的問題", text: "討論立面材質時，每個方案都要重新設定材質、重新算圖；想多比較幾種，時間就不夠。（源自實務單位的需求）" },
+          { heading: "我定的規則", text: "在 Archicad 目前視窗按一下就輸出圖片，交給本機顯卡（ComfyUI＋ControlNet）依多組提示詞批次生成。每張都記錄提示詞與種子，選中的可以重現，圖面不上傳雲端。" },
+          { heading: "成果", text: "1 個方案 × 6 張；每張約 48 秒，全部 5 分鐘完成。" },
+          { heading: "怎麼驗證", text: "用線條保留率篩選：6 張中有 2 張高於 90%，開口位置沒有跑掉；挑中的那張用同一個種子重現成功。" }
+        ],
+        images: ["圖待補：6 張立面材質生成結果"]
+      }
+    }
+  },
+  {
+    id: "ai-site-modeling",
+    title: "AI × BIM 圖資翻模",
+    year: 2026,
+    type: "Rhino MCP",
+    category: "AI Project",
+    coverImage: null,
+    coverNote: "圖待補：圖資翻模封面",
+    details: {
+      overview: {
+        title: "設計說明",
+        sections: [
+          { heading: "遇到的問題", text: "設計需要基地與現況模型，用 Rhino／SketchUp 手動建模費時。" }
+        ],
+        images: ["圖待補：完成的基地模型"]
+      },
+      process: {
+        title: "流程",
+        sections: [
+          { heading: "我定的規格", text: "先和 AI 討論河川怎麼建、圖層怎麼分，再動工。輸入：地籍圖、DWG 或 PDF 平面。" },
+          { heading: "AI 執行", text: "AI 透過 Rhino MCP 在背景建模，我同時整理資料。約 30 分鐘完成。" }
+        ],
+        images: ["圖待補：輸入圖資（地籍圖／DWG／PDF 平面）"]
+      },
+      result: {
+        title: "成果與驗證",
+        sections: [
+          { heading: "驗證", text: "模型與原圖資套疊，標出不一致處。" },
+          { heading: "AI 出錯與修正", text: "第一次生成時，AI 把綠川河道做成單一平面，忽略了斷面圖上的護岸高差。我把斷面圖的高程標註整理成規格再給它，重建後河道與護岸高程和原圖一致。" }
+        ],
+        images: ["圖待補：模型與原圖資套疊", "圖待補：河道修正前後對照"]
+      }
+    }
+  },
+  {
+    id: "ai-nstc-research",
+    title: "國科會大專生研究計畫",
+    year: 2026,
+    type: "提案準備中",
+    category: "AI Project",
+    coverImage: null,
+    coverNote: "圖待補：研究計畫封面",
+    details: {
+      overview: {
+        title: "研究說明",
+        text: "指導老師：吳保寬｜狀態：提案準備中\n\nAI Agent 依國土署 BIM 建置規範，在建模過程中即時提示學生模型的不符項目。",
+        sections: [
+          { heading: "研究缺口", text: "學生的 BIM 模型常「看起來完成」，實際不符建置規範，多到交件才發現；各研究對模型完成度的指標也不一致。" },
+          { heading: "研究問題", text: "學生模型最常見的不符類型有哪些？以 BIM 建置規範為依據的 AI Agent 在建模過程中提示，能否提高模型完成度？" }
+        ]
+      },
+      framework: {
+        title: "研究架構",
+        sections: [
+          { heading: "方法與進度", text: "以真實學生模型＋植入已知錯誤的模型測檢出率與誤報，再以小規模學生實驗比較有無提示的完成度；架構與文獻回顧已完成，Archicad 插件為讀取模型的前導實作。狀態：提案準備中。" }
+        ],
+        images: ["圖待補：研究架構圖"]
+      }
+    }
+  }
+];
+
 // 匯出資料，供瀏覽器環境或模組使用
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { projects };
+  module.exports = { projects, aiProjects };
 }
