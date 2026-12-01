@@ -1,29 +1,46 @@
 let currentPage = 1;
 const PROJECTS_PER_PAGE = 3;
 
-// Preload sound effects to prevent latency on mobile devices
-const audioCache = {
-  click: new Audio('./assets/audio/click.mp3'),
-  dong: new Audio('./assets/audio/dong.mp3')
-};
-
-// Create a pool for hover sound to allow overlapping plays without lagging
-const hoverPool = [];
-const HOVER_POOL_SIZE = 6; // Multi-channel overlap for rapid mouse move
+// ==================== Sound (muted by default) ====================
+// Nothing is downloaded or played until the visitor turns sound on with the
+// corner toggle. Every visit starts muted, so the page never makes noise by surprise.
+let soundEnabled = false;
+let audioCache = null;           // { click, dong } created on first enable
+const hoverPool = [];            // overlapping hover chimes
+const HOVER_POOL_SIZE = 6;
 let nextHoverIndex = 0;
 
-for (let i = 0; i < HOVER_POOL_SIZE; i++) {
-  const audio = new Audio('./assets/audio/ling-ling.mp3');
-  audio.preload = 'auto';
-  hoverPool.push(audio);
+function ensureAudioLoaded() {
+  if (audioCache) return;
+  audioCache = {
+    click: new Audio('./assets/audio/click.mp3'),
+    dong: new Audio('./assets/audio/dong.mp3')
+  };
+  for (let i = 0; i < HOVER_POOL_SIZE; i++) {
+    hoverPool.push(new Audio('./assets/audio/ling-ling.mp3'));
+  }
+  [...Object.values(audioCache), ...hoverPool].forEach(a => {
+    a.preload = 'auto';
+    a.load();
+  });
 }
 
-// Configure preload
-Object.values(audioCache).forEach(audio => {
-  audio.preload = 'auto';
-  audio.load();
-});
-hoverPool.forEach(audio => audio.load());
+function playSfx(name, volume = 1.0) {
+  if (!soundEnabled || !audioCache) return;
+  const sound = audioCache[name];
+  sound.currentTime = 0;
+  sound.volume = volume;
+  sound.play().catch(() => {});
+}
+
+function playHover() {
+  if (!soundEnabled || !hoverPool.length) return;
+  const sound = hoverPool[nextHoverIndex];
+  sound.currentTime = 0;
+  sound.volume = 0.25;
+  sound.play().catch(() => {});
+  nextHoverIndex = (nextHoverIndex + 1) % HOVER_POOL_SIZE;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   renderProjects();
@@ -31,6 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLandingSelector();
   initNavigation();
   initAudio();
+  initSoundToggle();
   initProjectDetails();
   initLightbox();
 
@@ -167,11 +185,7 @@ function initLandingSelector() {
 
   cards.forEach(card => {
     card.addEventListener('click', () => {
-      // Play click sound immediately on any card click (using cached audio to prevent latency)
-      const clickAudio = audioCache.click;
-      clickAudio.currentTime = 0;
-      clickAudio.volume = 1.0;
-      clickAudio.play().catch(err => console.log("Click sound blocked", err));
+      playSfx('click');
 
       // Ignore transition logic for disabled cards
       if (card.classList.contains('disabled')) return;
@@ -252,12 +266,13 @@ function initLandingSelector() {
       // Reset panels to home panel for future entry
       switchPanel('panel-home');
 
-      // If background music has never played (or is at the start and paused), play it immediately!
-      // Otherwise, if it has already played and ended, schedule the 60s loop.
-      if (openingAudio.currentTime === 0 && openingAudio.paused) {
-        openingAudio.play().catch(err => console.log("Play on back button failed", err));
-      } else {
-        scheduleLandingLoop();
+      // Background music only resumes if the visitor has turned sound on
+      if (soundEnabled) {
+        if (openingAudio.currentTime === 0 && openingAudio.paused) {
+          openingAudio.play().catch(() => {});
+        } else {
+          scheduleLandingLoop();
+        }
       }
     });
   }
@@ -276,14 +291,7 @@ function initNavigation() {
       }
     });
 
-    // Hover sound effect (using cached audio pool to prevent latency and cutting off)
-    item.addEventListener('mouseenter', () => {
-      const sound = hoverPool[nextHoverIndex];
-      sound.currentTime = 0;
-      sound.volume = 0.25;
-      sound.play().catch(err => console.log('Audio play prevented:', err));
-      nextHoverIndex = (nextHoverIndex + 1) % HOVER_POOL_SIZE;
-    });
+    item.addEventListener('mouseenter', playHover);
   });
 }
 
@@ -345,32 +353,19 @@ function scheduleLandingLoop() {
   const landingSelector = document.getElementById('landing-selector');
   const isOnLanding = landingSelector && !landingSelector.classList.contains('hidden');
 
-  if (isOnLanding && !openingAudio.muted && openingAudio.paused) {
+  if (isOnLanding && soundEnabled && openingAudio.paused) {
     loopTimeout = setTimeout(() => {
-      // Re-verify that we are still on the landing page and not muted
       const currentIsOnLanding = landingSelector && !landingSelector.classList.contains('hidden');
-      if (currentIsOnLanding && !openingAudio.muted) {
-        openingAudio.play().catch(err => {
-          console.log("Audio loop blocked. Registering interaction fallback.", err);
-          
-          // Fallback: play on first user interaction if loop was blocked
-          const playOnInteraction = () => {
-            if (openingAudio.paused) {
-              openingAudio.play().catch(e => console.log("Play on interaction failed", e));
-            }
-            triggers.forEach(t => document.removeEventListener(t, playOnInteraction));
-          };
-
-          const triggers = ['click', 'touchstart', 'pointerdown', 'keydown'];
-          triggers.forEach(t => document.addEventListener(t, playOnInteraction, { once: true }));
-        });
+      if (currentIsOnLanding && soundEnabled) {
+        openingAudio.play().catch(() => {});
       }
     }, 60000); // 60 seconds silence gap
   }
 }
 
 /**
- * Initializes opening background audio.
+ * Sets up the opening background music. It never autoplays:
+ * it only starts when the visitor turns sound on (see initSoundToggle).
  */
 function initAudio() {
   openingAudio = document.getElementById('bg-music');
@@ -378,52 +373,45 @@ function initAudio() {
 
   openingAudio.loop = false; // Disable default looping to allow silence gap
   openingAudio.volume = 1.0;
-  openingAudio.muted = false; // Default to UNMUTED
 
-  // Listen for audio ended to trigger a 60-second silence gap before playing again
-  openingAudio.addEventListener('ended', () => {
-    scheduleLandingLoop();
-  });
+  // After the track ends, wait 60 seconds before playing again (landing page only)
+  openingAudio.addEventListener('ended', scheduleLandingLoop);
+}
 
-  const tryPlay = () => {
-    openingAudio.play().then(() => {
-      console.log("Audio started successfully.");
-    }).catch(err => {
-      console.log("Autoplay blocked, waiting for user interaction.", err);
-      
-      // Set up triggers for first user interaction (click, touch, pointer, key)
-      const playOnInteraction = () => {
-        if (openingAudio.paused) {
-          openingAudio.play().then(() => {
-            console.log("Audio played on user gesture.");
-          }).catch(e => console.log("Play on interaction failed", e));
-        }
-        // Remove all listeners once played
-        triggers.forEach(trigger => {
-          document.removeEventListener(trigger, playOnInteraction);
-        });
-      };
+/**
+ * Corner button that turns all sound on/off. Starts OFF on every visit.
+ */
+function initSoundToggle() {
+  const btn = document.getElementById('sound-toggle');
+  if (!btn) return;
 
-      const triggers = ['click', 'touchstart', 'pointerdown', 'keydown'];
-      triggers.forEach(trigger => {
-        document.addEventListener(trigger, playOnInteraction, { once: true });
-      });
-    });
+  const render = () => {
+    btn.setAttribute('aria-pressed', String(soundEnabled));
+    btn.setAttribute('aria-label', soundEnabled ? '關閉音效' : '開啟音效');
+    btn.querySelector('.sound-toggle__label').textContent = soundEnabled ? '音效 開' : '音效 關';
+    btn.classList.toggle('is-on', soundEnabled);
   };
 
-  // If the audio is already playing (via HTML native autoplay), we are done
-  const isPlaying = openingAudio.currentTime > 0 && !openingAudio.paused && !openingAudio.ended && openingAudio.readyState > 2;
-  if (isPlaying) {
-    console.log("Audio is already playing natively via HTML autoplay.");
-    return;
-  }
+  btn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
 
-  // If the audio is ready to play, try to play it. Otherwise, wait for 'canplay' event.
-  if (openingAudio.readyState >= 2) {
-    tryPlay();
-  } else {
-    openingAudio.addEventListener('canplay', tryPlay, { once: true });
-  }
+    if (soundEnabled) {
+      ensureAudioLoaded();
+      const landing = document.getElementById('landing-selector');
+      const onLanding = landing && !landing.classList.contains('hidden');
+      if (openingAudio && onLanding) {
+        openingAudio.preload = 'auto';
+        openingAudio.play().catch(() => {});
+      }
+    } else {
+      if (loopTimeout) clearTimeout(loopTimeout);
+      if (openingAudio) openingAudio.pause();
+      [...Object.values(audioCache || {}), ...hoverPool].forEach(a => a.pause());
+    }
+    render();
+  });
+
+  render();
 }
 
 /**
@@ -473,11 +461,7 @@ function initProjectDetails() {
     const card = e.target.closest('.project-card');
     if (!card) return;
 
-    // Play click sound (using cached audio to prevent latency)
-    const sound = audioCache.dong;
-    sound.currentTime = 0;
-    sound.volume = 1.0;
-    sound.play().catch(err => console.log('Audio play prevented:', err));
+    playSfx('dong');
 
     const projId = card.getAttribute('data-id');
     currentProject = projects.find(p => p.id === projId);

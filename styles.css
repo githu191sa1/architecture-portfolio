@@ -312,6 +312,41 @@ ul {
   color: var(--color-text-secondary);
 }
 
+/* ==================== Sound Toggle (top-right corner, muted by default) ==================== */
+.sound-toggle {
+  position: fixed;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 300; /* Above landing, nav and particle canvas */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+  color: var(--color-text);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.sound-toggle.is-on {
+  color: var(--color-text);
+}
+
+.sound-toggle__on { display: none; }
+.sound-toggle.is-on .sound-toggle__on { display: inline; }
+.sound-toggle.is-on .sound-toggle__off { display: none; }
+
 /* Fixed Main Copyright styling */
 .main-copyright {
   position: fixed;
