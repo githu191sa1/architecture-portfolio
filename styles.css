@@ -1792,7 +1792,7 @@ ul {
 /* Photos are small (about 40% of before); click one to open it full size */
 .detail-container--full .detail-gallery,
 .detail-container--full .overview-images-grid {
-  grid-template-columns: repeat(auto-fill, 220px);
+  grid-template-columns: repeat(auto-fill, 330px);
   gap: var(--space-sm);
 }
 
@@ -1819,9 +1819,15 @@ ul {
     padding: 8px 16px !important;
   }
 
-  .detail-container--full .detail-gallery {
-    grid-template-columns: repeat(2, 1fr);
+  .detail-container--full .detail-gallery,
+  .detail-container--full .overview-images-grid {
+    grid-template-columns: repeat(auto-fill, 246px) !important;
   }
+}
+
+/* Entrance photos in black, grey and white */
+.landing-card__bg img {
+  filter: grayscale(1);
 }
 
 /* Phone entrance: with three cards the content starts at the top; keep the motto clear of the sound toggle */
