@@ -214,7 +214,7 @@ const aiProjects = [
     year: 2026,
     type: "Archicad 插件",
     category: "AI Project",
-    coverImage: null,
+    coverImage: "./assets/images/projects/ai-little-helper/cover.webp",
     coverNote: "圖待補：Little Helper 封面",
     details: {
       overview: {
@@ -225,8 +225,7 @@ const aiProjects = [
             heading: "已知限制",
             text: "・磁磚目前以外框計算，只適用矩形範圍；門檻、柱、落水頭等避讓還沒處理。\n・面積依區域「類別」自動歸類，類別沒設好時會全部算入容積；免計比例是預設值，要依法規與案件條件核對。\n・下一步：完成 Archicad 23 版交付試用；建蔽率改為自動抓地面層投影；磁磚加入非矩形與開口避讓。"
           }
-        ],
-        images: ["圖待補：Little Helper 插件介面"]
+        ]
       },
       area: {
         title: "面積計算",
@@ -236,7 +235,7 @@ const aiProjects = [
           { heading: "成果", text: "65 個區域、5 個樓層，按一次就產出面積計算表；總樓地板面積 2,169.80 m²。" },
           { heading: "怎麼驗證", text: "容積率 2,169.80 ÷ 800 ＝ 271.2%，與插件結果一致；各層面積與 Archicad 區域面積逐一核對。" }
         ],
-        images: ["圖待補：面積計算表輸出畫面"]
+        images: ["./assets/images/projects/ai-little-helper/area/area-1.webp"]
       },
       tile: {
         title: "磁磚計畫",
@@ -246,7 +245,10 @@ const aiProjects = [
           { heading: "成果", text: "2081 × 3200 mm 立面自動選「縫置中」，最小邊磚 436 mm（最差的起鋪方式只剩 134 mm）。整磚 8、切磚 16、過小 0，訂購 26 片（含損耗）。" },
           { heading: "怎麼驗證", text: "橫向 436＋600＋600＋436（含 3 道縫）＝2081 mm，縱向 6 片，共 24 片，其中整磚 8、切磚 16，與插件結果一致。" }
         ],
-        images: ["圖待補：四種起鋪方式比較與排磚結果"]
+        images: [
+          "./assets/images/projects/ai-little-helper/tile/tile-1.webp",
+          "./assets/images/projects/ai-little-helper/tile/tile-2.webp"
+        ]
       },
       facade: {
         title: "立面抽卡",
@@ -256,7 +258,13 @@ const aiProjects = [
           { heading: "成果", text: "1 個方案 × 6 張；每張約 48 秒，全部 5 分鐘完成。" },
           { heading: "怎麼驗證", text: "用線條保留率篩選：6 張中有 2 張高於 90%，開口位置沒有跑掉；挑中的那張用同一個種子重現成功。" }
         ],
-        images: ["圖待補：6 張立面材質生成結果"]
+        images: [
+          "./assets/images/projects/ai-little-helper/facade/facade-1.webp",
+          "./assets/images/projects/ai-little-helper/facade/facade-2.webp",
+          "./assets/images/projects/ai-little-helper/facade/facade-3.webp",
+          "./assets/images/projects/ai-little-helper/facade/facade-4.webp",
+          "./assets/images/projects/ai-little-helper/facade/facade-5.webp"
+        ]
       }
     }
   },
