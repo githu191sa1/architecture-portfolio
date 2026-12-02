@@ -365,7 +365,7 @@ ul {
   left: 20px; /* 0.5 cm gap from left edge */
   width: 168px;
   height: 147px;
-  z-index: 5; /* Behind the copyright and text */
+  z-index: 0; /* Decorative: stays behind pictures and cards */
   pointer-events: none;
   opacity: 0.55; /* Obvious but not overwhelming */
   display: flex;
@@ -1792,7 +1792,7 @@ ul {
 /* Photos are small (about 40% of before); click one to open it full size */
 .detail-container--full .detail-gallery,
 .detail-container--full .overview-images-grid {
-  grid-template-columns: repeat(auto-fill, 330px);
+  grid-template-columns: repeat(auto-fill, 495px);
   gap: var(--space-sm);
 }
 
@@ -1821,7 +1821,15 @@ ul {
 
   .detail-container--full .detail-gallery,
   .detail-container--full .overview-images-grid {
-    grid-template-columns: repeat(auto-fill, 246px) !important;
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Tablet widths: the hidden project list must not keep its space above the open detail page */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .projects-grid-view.fade-out {
+    height: 0;
+    overflow: hidden;
   }
 }
 
