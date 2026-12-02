@@ -538,7 +538,10 @@ function initGallery(root, items) {
     return keys[0] || 'overview';
   }
 
-  function makeImageItem(src, className, category) {
+  // An entry is an image path / "圖待補：…" string, or { src, caption } to put a line of explanation under it
+  function makeImageItem(entry, className, category) {
+    const src = typeof entry === 'string' ? entry : entry.src;
+    const caption = typeof entry === 'string' ? '' : (entry.caption || '');
     const item = document.createElement('div');
     item.className = className;
 
@@ -549,25 +552,31 @@ function initGallery(root, items) {
       ph.setAttribute('aria-label', src);
       ph.textContent = src;
       item.appendChild(ph);
-      return item;
+    } else {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = caption || category;
+      img.loading = 'lazy';
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => {
+        if (window.openLightboxImage) window.openLightboxImage(img.src);
+      });
+      item.appendChild(img);
+
+      // 僅在 plans 或 sections 類別顯示檔名
+      if (category === 'plans' || category === 'sections') {
+        const span = document.createElement('span');
+        span.className = 'image-filename';
+        span.textContent = src.split('/').pop().replace(/\.(webp|jpg|jpeg|png)$/i, '');
+        item.appendChild(span);
+      }
     }
 
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = category;
-    img.loading = 'lazy';
-    img.style.cursor = 'pointer';
-    img.addEventListener('click', () => {
-      if (window.openLightboxImage) window.openLightboxImage(img.src);
-    });
-    item.appendChild(img);
-
-    // 僅在 plans 或 sections 類別顯示檔名
-    if (category === 'plans' || category === 'sections') {
-      const span = document.createElement('span');
-      span.className = 'image-filename';
-      span.textContent = src.split('/').pop().replace(/\.(webp|jpg|jpeg|png)$/i, '');
-      item.appendChild(span);
+    if (caption) {
+      const p = document.createElement('p');
+      p.className = 'image-caption';
+      p.textContent = caption;
+      item.appendChild(p);
     }
     return item;
   }
@@ -619,7 +628,9 @@ function initGallery(root, items) {
         // Overview images sit in a small grid; drawing tabs show each image full width
         const isOverview = category === 'overview';
         const wrap = document.createElement('div');
-        wrap.className = isOverview ? 'overview-images-grid' : 'detail-gallery';
+        wrap.className = isOverview
+          ? 'overview-images-grid' + (tab.wide ? ' overview-images-grid--wide' : '')
+          : 'detail-gallery';
         images.forEach(src => {
           wrap.appendChild(makeImageItem(src, isOverview ? 'overview-image-item' : 'detail-image-item', category));
         });

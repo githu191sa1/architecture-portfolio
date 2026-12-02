@@ -812,6 +812,15 @@ ul {
   letter-spacing: 1px;
 }
 
+/* One line of explanation under a photo */
+.image-caption {
+  margin-top: var(--space-xs);
+  font-size: var(--font-size-small);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  white-space: pre-line;
+}
+
 
 /* About Section */
 .about__grid {
@@ -1708,4 +1717,9 @@ ul {
 .hero-nav__item--back {
   color: var(--color-text-secondary);
   border-style: dashed;
+}
+
+/* Overview images with fine print (design boards) are shown one per row */
+.overview-images-grid.overview-images-grid--wide {
+  grid-template-columns: 1fr !important;
 }

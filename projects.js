@@ -7,19 +7,46 @@ const projects = [
     season: "Fall",
     type: "Urban Regeneration",
     category: "Architecture",
-    coverImage: null, // 圖待補：提供後放到 assets/images/projects/urban-waystation/cover.webp
+    coverImage: "./assets/images/projects/urban-waystation/cover.webp",
     description: "以「中繼站」為概念，活化台中中區東協廣場 13 層建築，串起地下街與地面兩套步行網絡。",
     tags: ["舊城活化", "都市再生", "步行網絡"],
     tools: [],
     details: {
       overview: {
         text: "台中中區東協廣場（原第一廣場）13 層建築活化改造。高速公路通車與商業外移讓舊城人流流失，封閉的廣場切斷了周邊巷弄。設計以『中繼站』為概念，用都市立體綠化、景觀化動線、主題式商場、中繼站節點、舊市場空間復刻五個策略，串起地下街與地面兩套步行網絡，讓中區重新成為人會停留的地方。",
-        images: []
+        sections: [
+          {
+            heading: "設計論述：讓停擺的中區心臟重新跳動",
+            text: "中區的步行網絡如一套停擺的循環系統，東協廣場正是它的心臟：兩站人流像靜脈回流，在 B1 心房匯集，由商場心室泵向各層，經立體花園換氣，再以市場記憶維持心跳。"
+          },
+          {
+            heading: "五個設計策略",
+            text: "1. 立體花園（肺）：中區綠地零碎、缺乏大面積公共空間，所以往上長出立體綠化，補足公共綠地。\n2. 景觀動線（血管）：騎樓不連續、量體切斷巷弄，人流不進來，所以以立體通廊重新接上各層與地下街。\n3. 主題商場（心室）：周邊缺少現代百貨、次文化客群集中，所以在 5–7F 設主題式商場，補足機能缺口。\n4. 中繼站節點（心房）：基地位於藍線 B18、B19 兩站之間，接應大車站計畫；以地下街串連兩站，讓基地 B1 成為中繼站節點。\n5. 舊市場復刻（心跳）：第一市場原址被稀釋，成為歷史軸線空白，所以在 B1–1F 找回第一市場，服務在地人與移工。"
+          }
+        ],
+        wide: true, // 設計說明圖版含小字，一列一張
+        images: [
+          "./assets/images/projects/urban-waystation/overview/overview-1.webp",
+          "./assets/images/projects/urban-waystation/overview/overview-2.webp"
+        ]
       },
-      plans: { images: [] },
+      plans: {
+        images: [
+          "./assets/images/projects/urban-waystation/plans/plan-1f.webp",
+          "./assets/images/projects/urban-waystation/plans/plan-7f.webp",
+          "./assets/images/projects/urban-waystation/plans/plan-12f.webp"
+        ]
+      },
       sections: { images: [] },
       elevations: { images: [] },
-      renders: { images: [] }
+      renders: {
+        images: [
+          "./assets/images/projects/urban-waystation/renders/render-1.webp",
+          "./assets/images/projects/urban-waystation/renders/render-2.webp",
+          "./assets/images/projects/urban-waystation/renders/render-3.webp",
+          "./assets/images/projects/urban-waystation/renders/render-4.webp"
+        ]
+      }
     }
   },
   {
@@ -234,62 +261,31 @@ const aiProjects = [
     }
   },
   {
-    id: "ai-site-modeling",
-    title: "AI × BIM 圖資翻模",
-    year: 2026,
-    type: "Rhino MCP",
-    category: "AI Project",
+    id: "internship",
+    title: "實習經歷",
+    year: "2025–2026",
+    type: "事務所實習",
+    category: "Practice",
     coverImage: null,
-    coverNote: "圖待補：圖資翻模封面",
+    coverNote: "圖待補：實習經歷封面",
     details: {
-      overview: {
-        title: "設計說明",
-        sections: [
-          { heading: "遇到的問題", text: "設計需要基地與現況模型，用 Rhino／SketchUp 手動建模費時。" }
-        ],
-        images: ["圖待補：完成的基地模型"]
-      },
-      process: {
-        title: "流程",
-        sections: [
-          { heading: "我定的規格", text: "先和 AI 討論河川怎麼建、圖層怎麼分，再動工。輸入：地籍圖、DWG 或 PDF 平面。" },
-          { heading: "AI 執行", text: "AI 透過 Rhino MCP 在背景建模，我同時整理資料。約 30 分鐘完成。" }
-        ],
-        images: ["圖待補：輸入圖資（地籍圖／DWG／PDF 平面）"]
-      },
-      result: {
-        title: "成果與驗證",
-        sections: [
-          { heading: "驗證", text: "模型與原圖資套疊，標出不一致處。" },
-          { heading: "AI 出錯與修正", text: "第一次生成時，AI 把綠川河道做成單一平面，忽略了斷面圖上的護岸高差。我把斷面圖的高程標註整理成規格再給它，重建後河道與護岸高程和原圖一致。" }
-        ],
-        images: ["圖待補：模型與原圖資套疊", "圖待補：河道修正前後對照"]
-      }
-    }
-  },
-  {
-    id: "ai-nstc-research",
-    title: "國科會大專生研究計畫",
-    year: 2026,
-    type: "提案準備中",
-    category: "AI Project",
-    coverImage: null,
-    coverNote: "圖待補：研究計畫封面",
-    details: {
-      overview: {
-        title: "研究說明",
-        text: "指導老師：吳保寬｜狀態：提案準備中\n\nAI Agent 依國土署 BIM 建置規範，在建模過程中即時提示學生模型的不符項目。",
-        sections: [
-          { heading: "研究缺口", text: "學生的 BIM 模型常「看起來完成」，實際不符建置規範，多到交件才發現；各研究對模型完成度的指標也不一致。" },
-          { heading: "研究問題", text: "學生模型最常見的不符類型有哪些？以 BIM 建置規範為依據的 AI Agent 在建模過程中提示，能否提高模型完成度？" }
+      hoyi: {
+        title: "禾亦建築師事務所",
+        text: "2026 暑假｜旅館新建案\n\n以 Archicad 繪製平面、立面、細部大樣施工圖，透過 BIMcloud 多人協作；到工地核對鋼筋綁紮數量並拍照記錄。",
+        images: [
+          { src: "圖待補：施工圖（平面／立面／細部大樣）", caption: "" },
+          { src: "圖待補：BIMcloud 多人協作畫面", caption: "" },
+          { src: "圖待補：工地鋼筋核對照片", caption: "" }
         ]
       },
-      framework: {
-        title: "研究架構",
-        sections: [
-          { heading: "方法與進度", text: "以真實學生模型＋植入已知錯誤的模型測檢出率與誤報，再以小規模學生實驗比較有無提示的完成度；架構與文獻回顧已完成，Archicad 插件為讀取模型的前導實作。狀態：提案準備中。" }
-        ],
-        images: ["圖待補：研究架構圖"]
+      wu: {
+        title: "吳威德建築師事務所",
+        text: "2025 暑假｜建築設計兼室內裝修\n\nSketchUp 建模、工廠廠辦方案擬稿與提案、現場測量與記錄。",
+        images: [
+          { src: "圖待補：SketchUp 模型", caption: "" },
+          { src: "圖待補：廠辦方案提案", caption: "" },
+          { src: "圖待補：現場測量與記錄", caption: "" }
+        ]
       }
     }
   }
