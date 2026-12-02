@@ -128,16 +128,14 @@ function initLandingSelector() {
       setTimeout(() => {
         landingSelector.classList.add('hidden');
         renderProjects();
-        // Each landing card is its own entrance: the nav shows only that side's section,
-        // and the site opens on it (the portfolio side opens on Home)
-        const entrance = {
-          'portfolio': { mode: 'portfolio', panel: 'panel-home' },
-          'ai-project': { mode: 'ai', panel: 'panel-ai' },
-          'internship': { mode: 'internship', panel: 'panel-internship' }
-        }[target] || { mode: 'portfolio', panel: 'panel-home' };
-        mainContent.dataset.mode = entrance.mode;
+        // Each landing card is its own entrance: the site opens on that section
+        // (the portfolio card opens on Home)
+        const panel = {
+          'ai-project': 'panel-ai',
+          'internship': 'panel-internship'
+        }[target] || 'panel-home';
         mainContent.classList.remove('hidden');
-        switchPanel(entrance.panel, true);
+        switchPanel(panel, true);
 
         // Dispatch resize event to let the background canvas recalculate
         window.dispatchEvent(new Event('resize'));

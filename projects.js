@@ -264,8 +264,8 @@ const aiProjects = [
 ];
 
 // ==================== 實習經歷 ====================
-// Same shape as `projects`: one card per internship, opened from its own landing-page entry.
-// Photos go in raw_images/internship; { src, caption } puts one line of explanation under a photo.
+// Same shape as `projects`: one card per internship, opened from its own landing-page entrance.
+// An image entry can be a path, or { src, caption } to put one line of explanation under a photo.
 const internships = [
   {
     id: "intern-hoyi",
@@ -273,16 +273,21 @@ const internships = [
     year: "2026 暑假",
     type: "旅館新建案",
     category: "Practice",
-    coverImage: null,
-    coverNote: "圖待補：禾亦實習封面",
+    coverImage: "./assets/images/projects/internship/hoyi-cover.webp",
     details: {
       overview: {
         title: "實習內容",
         text: "旅館新建案\n\n以 Archicad 繪製平面、立面、細部大樣施工圖，透過 BIMcloud 多人協作；到工地核對鋼筋綁紮數量並拍照記錄。",
         images: [
-          { src: "圖待補：施工圖（平面／立面／細部大樣）", caption: "" },
-          { src: "圖待補：BIMcloud 多人協作畫面", caption: "" },
-          { src: "圖待補：工地鋼筋核對照片", caption: "" }
+          "./assets/images/projects/internship/hoyi/hoyi-01.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-02.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-03.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-04.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-05.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-06.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-07.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-08.webp",
+          "./assets/images/projects/internship/hoyi/hoyi-09.webp"
         ]
       }
     }
@@ -293,16 +298,32 @@ const internships = [
     year: "2025 暑假",
     type: "建築設計兼室內裝修",
     category: "Practice",
-    coverImage: null,
-    coverNote: "圖待補：吳威德實習封面",
+    coverImage: "./assets/images/projects/internship/wu-cover.webp",
     details: {
       overview: {
         title: "實習內容",
         text: "SketchUp 建模、工廠廠辦方案擬稿與提案、現場測量與記錄。",
         images: [
-          { src: "圖待補：SketchUp 模型", caption: "" },
-          { src: "圖待補：廠辦方案提案", caption: "" },
-          { src: "圖待補：現場測量與記錄", caption: "" }
+          "./assets/images/projects/internship/wu/wu-01.webp",
+          "./assets/images/projects/internship/wu/wu-02.webp",
+          "./assets/images/projects/internship/wu/wu-03.webp",
+          "./assets/images/projects/internship/wu/wu-04.webp",
+          "./assets/images/projects/internship/wu/wu-05.webp",
+          "./assets/images/projects/internship/wu/wu-06.webp",
+          "./assets/images/projects/internship/wu/wu-07.webp",
+          "./assets/images/projects/internship/wu/wu-08.webp",
+          "./assets/images/projects/internship/wu/wu-09.webp",
+          "./assets/images/projects/internship/wu/wu-10.webp",
+          "./assets/images/projects/internship/wu/wu-11.webp",
+          "./assets/images/projects/internship/wu/wu-12.webp",
+          "./assets/images/projects/internship/wu/wu-13.webp",
+          "./assets/images/projects/internship/wu/wu-14.webp",
+          "./assets/images/projects/internship/wu/wu-15.webp",
+          "./assets/images/projects/internship/wu/wu-16.webp",
+          "./assets/images/projects/internship/wu/wu-17.webp",
+          "./assets/images/projects/internship/wu/wu-18.webp",
+          "./assets/images/projects/internship/wu/wu-19.webp",
+          "./assets/images/projects/internship/wu/wu-20.webp"
         ]
       }
     }
