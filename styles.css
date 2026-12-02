@@ -68,7 +68,7 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 150; /* Placed in front to let particles drift over side images and text */
+  z-index: 0; /* Behind every picture and card: particles only show in the background */
   pointer-events: none;
   display: block;
 }
@@ -1723,4 +1723,110 @@ ul {
 /* Overview images with fine print (design boards) are shown one per row */
 .overview-images-grid.overview-images-grid--wide {
   grid-template-columns: 1fr !important;
+}
+
+/* Keep the card title readable over a photo */
+.landing-card__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 55%);
+}
+
+/* =====================================================================
+   Detail pages without a cover preview (AI Project, Internship):
+   full-width content, pill tabs like the main nav, small clickable thumbnails
+   ===================================================================== */
+.detail-container--full .detail-content-side {
+  gap: var(--space-sm);
+}
+
+.detail-container--full .detail-back-btn {
+  position: static;
+  align-self: flex-start;
+}
+
+.detail-container--full .detail-subnav {
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  border-bottom: none;
+  padding: 0;
+}
+
+.detail-container--full .detail-subnav button {
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: var(--color-text);
+  background-color: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: var(--space-xs) var(--space-md);
+  transition: background-color var(--transition-normal), color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.detail-container--full .detail-subnav button:hover {
+  border-color: #ffffff;
+}
+
+.detail-container--full .detail-subnav button.active {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.detail-container--full .detail-subnav button.active::after {
+  display: none;
+}
+
+/* Content uses the remaining height and scrolls inside it */
+.detail-container--full .detail-content-display {
+  max-height: none;
+  min-height: 0;
+}
+
+.detail-container--full .detail-overview-text,
+.detail-container--full .detail-section-heading {
+  max-width: 760px;
+}
+
+/* Photos are small (about 40% of before); click one to open it full size */
+.detail-container--full .detail-gallery,
+.detail-container--full .overview-images-grid {
+  grid-template-columns: repeat(auto-fill, 220px);
+  gap: var(--space-sm);
+}
+
+.detail-container--full .detail-image-item {
+  grid-column: auto;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .detail-container--full .detail-content-side {
+    padding-top: 56px;
+  }
+
+  .detail-container--full .detail-back-btn {
+    position: static !important;
+  }
+
+  .detail-container--full .detail-subnav {
+    border-bottom: none !important;
+  }
+
+  .detail-container--full .detail-subnav button {
+    font-size: 0.95rem !important;
+    padding: 8px 16px !important;
+  }
+
+  .detail-container--full .detail-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phone entrance: with three cards the content starts at the top; keep the motto clear of the sound toggle */
+@media (max-width: 768px) {
+  .landing-selector {
+    padding-top: 64px;
+  }
 }

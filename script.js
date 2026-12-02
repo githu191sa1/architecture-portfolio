@@ -137,7 +137,7 @@ function initLandingSelector() {
         }[target] || { mode: 'portfolio', panel: 'panel-home' };
         mainContent.dataset.mode = entrance.mode;
         mainContent.classList.remove('hidden');
-        switchPanel(entrance.panel);
+        switchPanel(entrance.panel, true);
 
         // Dispatch resize event to let the background canvas recalculate
         window.dispatchEvent(new Event('resize'));
@@ -189,7 +189,7 @@ function returnToLanding() {
   document.querySelectorAll('.landing-card').forEach(c => c.classList.remove('fade-out', 'active-zoom'));
 
   landingSelector.classList.remove('hidden');
-  switchPanel('panel-home');
+  switchPanel('panel-home', true);
 
   // Background music resumes only if the visitor turned sound on
   if (soundEnabled && openingAudio) {
@@ -204,35 +204,47 @@ function returnToLanding() {
 /**
  * Switches the active panel using a horizontal slide transition.
  * @param {string} targetPanelId - The ID of the panel to switch to.
+ * @param {boolean} instant - no slide: used when entering from the landing page, so the
+ *   previously active panel (Home) is never seen sliding out
  */
-function switchPanel(targetPanelId) {
+function switchPanel(targetPanelId, instant = false) {
   const targetPanel = document.getElementById(targetPanelId);
   if (!targetPanel) return;
 
   const currentActive = document.querySelector('.panel.active');
+  const panels = document.querySelectorAll('.panel');
 
   // If the target panel is already active, do nothing
-  if (currentActive === targetPanel) return;
+  if (currentActive === targetPanel && !instant) return;
 
-  // 1. Handle exiting panel animation
-  if (currentActive) {
-    currentActive.classList.remove('active');
-    currentActive.classList.add('exit');
-  }
-
-  // 2. Reset other panels to right offscreen (remove .active and .exit)
-  const panels = document.querySelectorAll('.panel');
-  panels.forEach(p => {
-    if (p !== currentActive && p !== targetPanel) {
-      p.classList.remove('exit', 'active');
+  if (instant) {
+    panels.forEach(p => {
+      p.style.transition = 'none';
+      p.classList.remove('active', 'exit');
+    });
+    targetPanel.classList.add('active');
+    targetPanel.offsetHeight; // apply the new state before transitions come back
+    panels.forEach(p => { p.style.transition = ''; });
+  } else {
+    // 1. Handle exiting panel animation
+    if (currentActive) {
+      currentActive.classList.remove('active');
+      currentActive.classList.add('exit');
     }
-  });
 
-  // 3. Slide in target panel from the right
-  targetPanel.classList.remove('exit');
-  // Trigger layout reflow to ensure it registers at translateX(100%) before animating
-  targetPanel.offsetHeight;
-  targetPanel.classList.add('active');
+    // 2. Reset other panels to right offscreen (remove .active and .exit)
+    panels.forEach(p => {
+      if (p !== currentActive && p !== targetPanel) {
+        p.classList.remove('exit', 'active');
+      }
+    });
+
+    // 3. Slide in target panel from the right
+    targetPanel.classList.remove('exit');
+    // Trigger layout reflow to ensure it registers at translateX(100%) before animating
+    targetPanel.offsetHeight;
+    targetPanel.classList.add('active');
+  }
 
   // 4. Update nav items active highlight state
   const navItems = document.querySelectorAll('.hero-nav__item');
