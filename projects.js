@@ -39,14 +39,7 @@ const projects = [
       },
       sections: { images: [] },
       elevations: { images: [] },
-      renders: {
-        images: [
-          "./assets/images/projects/urban-waystation/renders/render-1.webp",
-          "./assets/images/projects/urban-waystation/renders/render-2.webp",
-          "./assets/images/projects/urban-waystation/renders/render-3.webp",
-          "./assets/images/projects/urban-waystation/renders/render-4.webp"
-        ]
-      }
+      renders: { images: [] }
     }
   },
   {
@@ -267,28 +260,45 @@ const aiProjects = [
         ]
       }
     }
-  },
+  }
+];
+
+// ==================== 實習經歷 ====================
+// Same shape as `projects`: one card per internship, opened from its own landing-page entry.
+// Photos go in raw_images/internship; { src, caption } puts one line of explanation under a photo.
+const internships = [
   {
-    id: "internship",
-    title: "實習經歷",
-    year: "2025–2026",
-    type: "事務所實習",
+    id: "intern-hoyi",
+    title: "禾亦建築師事務所",
+    year: "2026 暑假",
+    type: "旅館新建案",
     category: "Practice",
     coverImage: null,
-    coverNote: "圖待補：實習經歷封面",
+    coverNote: "圖待補：禾亦實習封面",
     details: {
-      hoyi: {
-        title: "禾亦建築師事務所",
-        text: "2026 暑假｜旅館新建案\n\n以 Archicad 繪製平面、立面、細部大樣施工圖，透過 BIMcloud 多人協作；到工地核對鋼筋綁紮數量並拍照記錄。",
+      overview: {
+        title: "實習內容",
+        text: "旅館新建案\n\n以 Archicad 繪製平面、立面、細部大樣施工圖，透過 BIMcloud 多人協作；到工地核對鋼筋綁紮數量並拍照記錄。",
         images: [
           { src: "圖待補：施工圖（平面／立面／細部大樣）", caption: "" },
           { src: "圖待補：BIMcloud 多人協作畫面", caption: "" },
           { src: "圖待補：工地鋼筋核對照片", caption: "" }
         ]
-      },
-      wu: {
-        title: "吳威德建築師事務所",
-        text: "2025 暑假｜建築設計兼室內裝修\n\nSketchUp 建模、工廠廠辦方案擬稿與提案、現場測量與記錄。",
+      }
+    }
+  },
+  {
+    id: "intern-wu",
+    title: "吳威德建築師事務所",
+    year: "2025 暑假",
+    type: "建築設計兼室內裝修",
+    category: "Practice",
+    coverImage: null,
+    coverNote: "圖待補：吳威德實習封面",
+    details: {
+      overview: {
+        title: "實習內容",
+        text: "SketchUp 建模、工廠廠辦方案擬稿與提案、現場測量與記錄。",
         images: [
           { src: "圖待補：SketchUp 模型", caption: "" },
           { src: "圖待補：廠辦方案提案", caption: "" },
@@ -301,5 +311,5 @@ const aiProjects = [
 
 // 匯出資料，供瀏覽器環境或模組使用
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { projects, aiProjects };
+  module.exports = { projects, aiProjects, internships };
 }

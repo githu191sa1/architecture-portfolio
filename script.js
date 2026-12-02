@@ -67,7 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
 function initGalleries() {
   const sources = [
     { panel: 'panel-projects', items: typeof projects !== 'undefined' ? projects : null },
-    { panel: 'panel-ai', items: typeof aiProjects !== 'undefined' ? aiProjects : null }
+    { panel: 'panel-ai', items: typeof aiProjects !== 'undefined' ? aiProjects : null },
+    { panel: 'panel-internship', items: typeof internships !== 'undefined' ? internships : null }
   ];
   sources.forEach(({ panel, items }) => {
     const root = document.getElementById(panel);
@@ -127,12 +128,16 @@ function initLandingSelector() {
       setTimeout(() => {
         landingSelector.classList.add('hidden');
         renderProjects();
-        // The nav only shows the side chosen on the landing page (設計作品 or AI)
-        mainContent.dataset.mode = target === 'ai-project' ? 'ai' : 'portfolio';
+        // Each landing card is its own entrance: the nav shows only that side's section,
+        // and the site opens on it (the portfolio side opens on Home)
+        const entrance = {
+          'portfolio': { mode: 'portfolio', panel: 'panel-home' },
+          'ai-project': { mode: 'ai', panel: 'panel-ai' },
+          'internship': { mode: 'internship', panel: 'panel-internship' }
+        }[target] || { mode: 'portfolio', panel: 'panel-home' };
+        mainContent.dataset.mode = entrance.mode;
         mainContent.classList.remove('hidden');
-
-        const panelId = target === 'ai-project' ? 'panel-ai' : 'panel-home';
-        switchPanel(document.getElementById(panelId) ? panelId : 'panel-home');
+        switchPanel(entrance.panel);
 
         // Dispatch resize event to let the background canvas recalculate
         window.dispatchEvent(new Event('resize'));
